@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), { potret, W } = require('./anime'), { dark, light } = require('./lukis');
 const out = path.join(__dirname, '..', 'gaya'), D3 = { W: process.argv[2], K: process.argv[3] }, FON = process.env.FON;
 const css = [500, 700, 800].map(w => `@font-face{font-family:B;font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(`${FON}/baloo-2-latin-${w}-normal.woff2`).toString('base64')})}`).join('');
-const PER = ['Pencerita', 'Orang tua lelaki', 'Orang tua perempuan', 'Budak lelaki', 'Budak perempuan', 'Remaja lelaki', 'Remaja perempuan', 'Orang jahat lelaki', 'Orang jahat perempuan', 'Cikgu perpustakaan'];
+const PER = W.map(w => w.per);
 const GAYA = [['L', '1-2d-garis-tebal', 'Gaya 1: 2D garis tebal'], ['N', '2-2d-garis-halus', 'Gaya 2: 2D garis halus'], ['W', '3-3d-lincah', 'Gaya 3: 3D lincah'], ['K', '4-3d-lembut', 'Gaya 4: 3D lembut']];
 let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
 const T = (x, y, s, t, c, w = 800, e = '') => `<text x="${x}" y="${y}" font-family="B" font-size="${s}" font-weight="${w}" fill="${c}" text-anchor="middle" ${e}>${t}</text>`;
@@ -31,13 +31,16 @@ function kad(g, w, i) {
   return [X, Y, petak(g, w, X, Y, b) + nm];
 }
 function helaian(g, tajuk) { // semua watak satu gaya
-  const d3 = g === 'W' || g === 'K', X = 460, Y = d3 ? 620 : 460, gp = 28, Wd = 5 * X + 6 * gp, Ht = 190 + 2 * (Y + 120), bg = { L: '#fff3d9', N: '#f3f0fa', W: '#0b1f4e', K: '#fff3c9' }[g], fg = g === 'W' ? '#fff' : '#2b1b33'; let s = `<rect width="${Wd}" height="${Ht}" fill="${bg}"/>` + T(Wd / 2, 118, 84, tajuk, fg);
-  W.forEach((w, i) => { const x = gp + i % 5 * (X + gp), y = 165 + (i / 5 | 0) * (Y + 120); s += `<g transform="translate(${x} ${y})">${petak(g, w, X, Y)}${T(X / 2, Y + 50, 46, w.nama, fg)}${T(X / 2, Y + 84, 28, PER[i], fg, 500, 'opacity=".75"')}</g>`; }); return [Wd, Ht, s];
+  const d3 = g === 'W' || g === 'K', X = 460, Y = d3 ? 620 : 460, gp = 28, Wd = 6 * X + 7 * gp, Ht = 190 + 3 * (Y + 120), bg = { L: '#fff3d9', N: '#f3f0fa', W: '#0b1f4e', K: '#fff3c9' }[g], fg = g === 'W' ? '#fff' : '#2b1b33'; let s = `<rect width="${Wd}" height="${Ht}" fill="${bg}"/>` + T(Wd / 2, 118, 84, tajuk, fg);
+  W.forEach((w, i) => { const x = gp + i % 6 * (X + gp), y = 165 + (i / 6 | 0) * (Y + 120); s += `<g transform="translate(${x} ${y})">${petak(g, w, X, Y)}${T(X / 2, Y + 50, 46, w.nama, fg)}${T(X / 2, Y + 84, 28, PER[i], fg, 500, 'opacity=".75"')}</g>`; }); return [Wd, Ht, s];
 }
-function banding() { // 4 gaya x 10 watak
-  const X = 300, gp = 14, hs = { L: 300, N: 300, W: 420, K: 420 }, lb = 0, Wd = 10 * X + 11 * gp; let y = 170, s = T(Wd / 2, 110, 84, 'Bila Buku Bercerita: 4 gaya', '#2b1b33');
-  for (const [g, , t] of GAYA) { s += `<text x="${gp + 4}" y="${y + 40}" font-family="B" font-size="44" font-weight="800" fill="#2b1b33">${t}</text>`; y += 60; W.forEach((w, i) => { s += `<g transform="translate(${gp + i * (X + gp)} ${y})">${petak(g, w, X, hs[g])}</g>`; }); y += hs[g] + 30; }
-  W.forEach((w, i) => { s += T(gp + i * (X + gp) + X / 2, y + 22, 42, w.nama, '#2b1b33') + T(gp + i * (X + gp) + X / 2, y + 56, 25, PER[i], '#7a5a6e', 500); }); const Ht = y + 90; return [Wd, Ht, `<rect width="${Wd}" height="${Ht}" fill="#fff8ea"/>` + s];
+function banding() { // 18 watak x 4 gaya, dua blok
+  const X = 300, gp = 14, hs = { L: 300, N: 300, W: 400, K: 400 }, Wd = 9 * X + 10 * gp; let y = 160, s = T(Wd / 2, 108, 84, 'Bila Buku Bercerita: 18 watak, 4 gaya', '#2b1b33');
+  for (const blok of [W.slice(0, 9), W.slice(9)]) {
+    for (const [g] of GAYA) { blok.forEach((w, i) => { s += `<g transform="translate(${gp + i * (X + gp)} ${y})">${petak(g, w, X, hs[g])}</g>`; }); y += hs[g] + gp; }
+    blok.forEach((w, i) => { const x = gp + i * (X + gp) + X / 2; s += T(x, y + 40, 42, w.nama, '#2b1b33') + T(x, y + 74, 25, w.per, '#7a5a6e', 500); }); y += 125;
+  }
+  return [Wd, y, `<rect width="${Wd}" height="${y}" fill="#fff8ea"/>` + s];
 }
 (async () => {
   const b = await chromium.launch(), p = await b.newPage();

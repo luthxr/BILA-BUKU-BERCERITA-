@@ -27,12 +27,13 @@ def kepala(o, M):
     xs = np.linspace(-.5, .5, 21); ysrf = np.array([muka_y(x, mz - .02) for x in xs])
     my = lambda x: np.interp(x, xs, ysrf)
     def moon(p, ex=0): x = p[:, 0]; up = p[:, 2] - (mz + cv * x * x); lo = mz + (cv + mh / mw ** 2) * x * x - mh - p[:, 2]; return np.maximum(np.maximum(up, lo * .55), (np.abs(x) - mw) * .7) - ex
-    if mouth == 'sinis': lp = [(x, mz + .03 * math.sin(x * 9) + .22 * x) for x in np.linspace(-.2, .26, 9)]
+    if mouth == 'sinis': lp = [(x, mz + .03 * math.sin(x * 9) + .22 * x) for x in np.linspace(-.2, .26, 9)] if not g('licik') else [(x, mz - .05 + .9 * x * x + .16 * x) for x in np.linspace(-.2, .29, 11)]
     else: lp = [(x, mz - .06 + 1.0 * x * x) for x in np.linspace(-.24, .24, 11)]
     lpts = [(x, muka_y(x, z), z) for x, z in lp]; lrad = [.012] + [.022] * (len(lp) - 2) + [.012]
     def garis(p): return tube(p, lpts, lrad)
     # kelopak
-    def ketinggian(p, s): return ez + er[2] * (.62 if not evil else .30) - (0 if not evil else .55) * (ex + .02 - np.abs(p[:, 0]))
+    licik = g('licik')
+    def ketinggian(p, s): return ez + er[2] * (.62 if not evil else .16 if licik else .30) - (0 if not evil else .12 if licik else .55) * (ex + .02 - np.abs(p[:, 0]))
     def head(p):
         d = dasar(p)
         for s, c in zip((-1, 1), ec):
@@ -51,7 +52,7 @@ def kepala(o, M):
         if mouth == 'gigi':
             m = moon(p); c = mix(c, lipc, np.exp(-(np.maximum(m, 0) / .035) ** 2) * fr * (.85 if g('lip') else .35)); c = mix(c, dk, ((m < .008) & (p[:, 1] > my(p[:, 0]) + .025) & fr).astype(float))
         else:
-            m = garis(p); up = p[:, 2] > mz - .06 + p[:, 0] ** 2 if mouth != 'sinis' else p[:, 2] > mz + .22 * p[:, 0]
+            m = garis(p); up = p[:, 2] > mz - .06 + p[:, 0] ** 2 if mouth != 'sinis' or licik else p[:, 2] > mz + .22 * p[:, 0]
             c = mix(c, lipc, (1 - ss(.02, np.where(up, .05, .075), np.maximum(m, 0))) * (.9 if g('lip') else .3) * fr); c = mix(c, dk, (m < .004) * .75)
         return c
     bina(head, (-1.05, -1.12, -1.5 - chinz), (1.05, 1.02, 1.12), .0165, col, 'kulit', M)
@@ -87,7 +88,7 @@ def kepala(o, M):
     for s in (-1, 1):
         zb = ez + .225 * es + (.115 if not evil else .05); P = []
         for t in np.linspace(-1, 1, 9):
-            x = ex + .21 * t; z = zb + (.055 * (1 - t * t) - .03 * t if not evil else .15 * t + .03 * (1 - t * t)); P.append((s * x, muka_y(s * x, z, .012), z))
+            x = ex + .21 * t; z = zb + (.055 * (1 - t * t) - .03 * t if not evil else (.05 * (1 - t * t) + (.07 * t if s < 0 else .10 + .05 * t)) if licik else .15 * t + .03 * (1 - t * t)); P.append((s * x, muka_y(s * x, z, .012), z))
         rd = np.array([.028, .04, .046, .047, .046, .042, .036, .027, .014]) * bw
         bina(lambda p: tube(p, P, rd, .02), np.min(P, 0) - .1, np.max(P, 0) + .1, .012, g('brow', '#1d1110'), 'rambut', M)
     if mouth == 'gigi':
@@ -144,6 +145,7 @@ def tudung(M, c, o={}):
     bina(lambda p: np.maximum(np.maximum(ell(p, (0, .08, .22), (.865, .90, .88)), -(buka(p) + .075)), p[:, 1] - .0), (-1, -1, -.9), (1, .1, 1.2), .017, lambda p: np.tile(IN, (len(p), 1)), 'kain', M)
 
 def rambut(M, c, gaya):
+    ikal = gaya == 'ikal'
     def f(p):
         x, y, z = p.T; th = np.arctan2(x, -y); d = ell(p, (0, .12, .32), (.92, .95, .86)); d = smin(d, ell(p, (0, .35, -.1), (.80, .68, .7)), .2)
         d = d + (.007 if gaya == 'budak' else .013) * np.sin(th * 15 + x * 7 + z * 5)
@@ -151,6 +153,11 @@ def rambut(M, c, gaya):
             line = .56 - .10 * np.abs(np.sin(x * 8.0 + .8)) - .10 * ss(.45, .7, np.abs(x)); d = smax(d, -np.maximum((z - line) * .8, y + .12), .05)
             for a, m, b, r in (((.15, -.35, 1.02), (-.45, -.86, .92), (-.72, -.80, .50), .17), ((.2, -.4, 1.02), (.0, -.96, .88), (-.22, -.95, .50), .17), ((.3, -.35, 1.02), (.45, -.88, .88), (.30, -.92, .50), .16), ((.35, -.3, 1.0), (.78, -.66, .82), (.74, -.70, .44), .16), ((.05, .2, 1.05), (.12, .25, 1.30), (.34, .22, 1.40), .13), ((-.12, .3, 1.05), (-.2, .35, 1.24), (-.38, .3, 1.32), .11)):
                 d = smin(d, tube(p, [a, m, b], [r, r * .95, .025], .12), .09)
+        elif ikal:
+            d = smax(d, -np.maximum((z - .58 + .10 * np.abs(x)) * .8, y + .12), .05); d = d - .055 * np.sin(x * 10 + 1) * np.sin(y * 10) * np.sin(z * 10 + .5) * ss(.3, .55, z)
+            for i in range(9):
+                a = -1.1 + i * .275; d = smin(d, ell(p, (.80 * math.sin(a), -.80 * math.cos(a) + .06, .74 + .07 * (i % 2)), (.19, .17, .19)), .06)
+            for i in range(7): a = -1.2 + i * .4; d = smin(d, ell(p, (.55 * math.sin(a), -.42 * math.cos(a) + .1, 1.08 + .05 * (i % 2)), (.22, .22, .2)), .08)
         else:
             line = .50 + .20 * ss(.1, .5, x) - .12 * ss(-.1, -.6, x); d = smax(d, -np.maximum((z - line) * .8, y + .10), .05)
             for i, (a, b, m, r) in enumerate([((.30, -.35, 1.05), (-.75, -.80, .42), (-.25, -.86, .98), .17), ((.35, -.3, 1.08), (-.42, -.95, .42), (.0, -.92, 1.0), .16), ((.38, -.3, 1.08), (.80, -.70, .45), (.66, -.72, .92), .17), ((.1, -.1, 1.15), (.45, .1, 1.42), (.2, .0, 1.32), .16), ((-.1, .1, 1.12), (.15, .3, 1.40), (-.02, .22, 1.3), .16)]):
