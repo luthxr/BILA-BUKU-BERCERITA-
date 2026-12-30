@@ -31,34 +31,35 @@ function kad(g, w, i) {
   return [X, Y, petak(g, w, X, Y, b) + nm];
 }
 function helaian(g, tajuk) { // semua watak satu gaya
-  const d3 = g === 'W' || g === 'K', X = 460, Y = d3 ? 620 : 460, gp = 28, Wd = 6 * X + 7 * gp, Ht = 190 + 3 * (Y + 120), bg = { L: '#fff3d9', N: '#f3f0fa', W: '#0b1f4e', K: '#fff3c9' }[g], fg = g === 'W' ? '#fff' : '#2b1b33'; let s = `<rect width="${Wd}" height="${Ht}" fill="${bg}"/>` + T(Wd / 2, 118, 84, tajuk, fg);
+  const d3 = g === 'W' || g === 'K', X = 460, Y = d3 ? 620 : 460, gp = 28, Wd = 6 * X + 7 * gp, Ht = 190 + Math.ceil(W.length / 6) * (Y + 120), bg = { L: '#fff3d9', N: '#f3f0fa', W: '#0b1f4e', K: '#fff3c9' }[g], fg = g === 'W' ? '#fff' : '#2b1b33'; let s = `<rect width="${Wd}" height="${Ht}" fill="${bg}"/>` + T(Wd / 2, 118, 84, tajuk, fg);
   W.forEach((w, i) => { const x = gp + i % 6 * (X + gp), y = 165 + (i / 6 | 0) * (Y + 120); s += `<g transform="translate(${x} ${y})">${petak(g, w, X, Y)}${T(X / 2, Y + 50, 46, w.nama, fg)}${T(X / 2, Y + 84, 28, PER[i], fg, 500, 'opacity=".75"')}</g>`; }); return [Wd, Ht, s];
 }
 function banding() { // 18 watak x 4 gaya, dua blok
-  const X = 300, gp = 14, hs = { L: 300, N: 300, W: 400, K: 400 }, Wd = 9 * X + 10 * gp; let y = 160, s = T(Wd / 2, 108, 84, 'Bila Buku Bercerita: 18 watak, 4 gaya', '#2b1b33');
-  for (const blok of [W.slice(0, 9), W.slice(9)]) {
+  const X = 300, gp = 14, hs = { L: 300, N: 300, W: 400, K: 400 }, Wd = 11 * X + 12 * gp; let y = 160, s = T(Wd / 2, 108, 84, 'Bila Buku Bercerita: ' + W.length + ' watak, 4 gaya', '#2b1b33');
+  for (const blok of [W.slice(0, 11), W.slice(11)]) {
     for (const [g] of GAYA) { blok.forEach((w, i) => { s += `<g transform="translate(${gp + i * (X + gp)} ${y})">${petak(g, w, X, hs[g])}</g>`; }); y += hs[g] + gp; }
     blok.forEach((w, i) => { const x = gp + i * (X + gp) + X / 2; s += T(x, y + 40, 42, w.nama, '#2b1b33') + T(x, y + 74, 25, w.per, '#7a5a6e', 500); }); y += 125;
   }
   return [Wd, y, `<rect width="${Wd}" height="${y}" fill="#fff8ea"/>` + s];
 }
 // Susunan keluarga: setiap kumpulan berkongsi satu latar
-const KUMP = [[['Pencerita', 1], ['Suami isteri', 2, 4], ['Duda', 3], ['Janda', 5]], [['Adik-beradik', 7, 9], ['Adik-beradik', 6, 8], ['Kembar', 12, 13]], [['Remaja', 10, 11], ['Pengajar', 14, 15, 16], ['Orang jahat (munafik)', 17, 18]]];
-const TINGGI = { 1: 1, 2: .95, 3: .95, 4: .9, 5: .9, 6: .74, 7: .72, 8: .73, 9: .70, 10: .93, 11: .95, 12: .9, 13: .9, 14: .93, 15: .99, 16: .93, 17: .99, 18: .93 };
+const KUMP = [[['Pencerita', 1], ['Keluarga Tok Wan', 2, 16, 4], ['Nek Yah dan anak', 5, 15]], [['Keluarga Ammar dan Amira', 19, 6, 8, 20], ['Tok Mat dan anak', 3, 14]], [['Keluarga Noh dan Nuha', 21, 7, 9, 22], ['Kembar', 12, 13]], [['Remaja', 10, 11], ['Orang jahat (munafik)', 17, 18]]];
+const PRN = { 2: 'Ayah', 4: 'Ibu', 16: 'Anak', 5: 'Ibu, janda', 15: 'Anak', 19: 'Ayah', 20: 'Ibu', 6: 'Anak', 8: 'Anak', 3: 'Ayah, duda', 14: 'Anak', 21: 'Ayah', 22: 'Ibu', 7: 'Anak', 9: 'Anak' };
+const TINGGI = { 1: 1, 2: .95, 3: .95, 4: .9, 5: .9, 6: .74, 7: .72, 8: .73, 9: .70, 10: .93, 11: .95, 12: .9, 13: .9, 14: .93, 15: .99, 16: .93, 17: .99, 18: .93, 19: .98, 20: .92, 21: .98, 22: .92 };
 function susunan(g, tajuk) {
   const d3 = g === 'W' || g === 'K', Wd = 2900, gp = 34, Y = d3 ? 700 : 520, fg = g === 'W' ? '#fff' : '#2b1b33', bg = { L: '#fff3d9', N: '#f3f0fa', W: '#0b1f4e', K: '#fff3c9' }[g]; let y = 190, s = T(Wd / 2, 118, 88, 'Bila Buku Bercerita: ' + tajuk, fg);
   for (const baris of KUMP) {
-    const n = baris.reduce((t, k) => t + k.length - 1, 0), cw = (Wd - gp * (baris.length + 1)) / n; let x = gp;
+    const n = baris.reduce((t, k) => t + k.length - 1, 0), cw = Math.min((Wd - gp * (baris.length + 1)) / n, 560); let x = (Wd - cw * n - gp * (baris.length - 1)) / 2;
     for (const [lab, ...ids] of baris) {
-      const w0 = W[ids[0] - 1], X = cw * ids.length, id = 'k' + (++u); let isi = latar(g, w0, X, Y);
+      const w0 = W[ids[0] - 1], X = cw * ids.length, id = 'k' + (++u), px = i => X / 2 + (i - (ids.length - 1) / 2) * cw * (g === 'K' ? .82 : g === 'W' ? .92 : .95); let isi = latar(g, w0, X, Y);
       ids.forEach((q, i) => {
-        const w = W[q - 1], k = TINGGI[q] * (g === 'W' ? { 3: 1.07, 14: 1.13 }[q] || 1 : 1), rapat = ids.length > 1 ? cw * (g === 'K' ? .13 : .04) : 0, cx = cw * (i + .5) + (ids.length === 2 ? (i ? -rapat : rapat) : 0);
+        const w = W[q - 1], k = TINGGI[q] * (g === 'W' ? { 1: .93, 3: 1.07, 14: 1.1, 15: .95 }[q] || 1 : 1), cx = px(i);
         if (d3) { const h = Y * .97 * k, ww = h * .75; isi += `<filter id="${id}s${i}"><feGaussianBlur stdDeviation="7"/></filter><ellipse cx="${cx}" cy="${Y - 32}" rx="${ww * .27}" ry="15" fill="${g === 'W' ? '#7fe6ff' : '#2a1024'}" opacity="${g === 'W' ? .75 : .4}" filter="url(#${id}s${i})"/><image href="${img(g, w)}" x="${cx - ww / 2}" y="${Y - 32 - h * .945}" width="${ww}" height="${h}"/>`; }
         else { const z = Math.min(cw / 520, .98) * (.80 + .2 * k); isi += `<g transform="translate(${cx} ${Y - 262 * z + (1 - k) * 40}) scale(${z})">${potret(w, g)}</g>`; }
       });
-      s += `<clipPath id="${id}"><rect width="${X}" height="${Y}" rx="26"/></clipPath><g transform="translate(${x} ${y})"><g clip-path="url(#${id})">${isi}</g><rect x="${X / 2 - lab.length * 12.5 - 32}" y="-30" width="${lab.length * 25 + 64}" height="62" rx="31" fill="${g === 'W' ? '#ffb52e' : '#2b1b33'}"/>${T(X / 2, 15, 42, lab, g === 'W' ? '#2b1b33' : '#fff', 700)}${ids.map((q, i) => T(cw * (i + .5) + (ids.length === 2 ? (i ? -1 : 1) * cw * (g === 'K' ? .11 : .03) : 0), Y + 54, 50, W[q - 1].nama, fg)).join('')}</g>`; x += X + gp;
+      s += `<clipPath id="${id}"><rect width="${X}" height="${Y}" rx="26"/></clipPath><g transform="translate(${x} ${y})"><g clip-path="url(#${id})">${isi}</g><rect x="${X / 2 - lab.length * 12.5 - 32}" y="-30" width="${lab.length * 25 + 64}" height="62" rx="31" fill="${g === 'W' ? '#ffb52e' : '#2b1b33'}"/>${T(X / 2, 15, 42, lab, g === 'W' ? '#2b1b33' : '#fff', 700)}${ids.map((q, i) => T(px(i), Y + 54, 46, W[q - 1].nama, fg) + (PRN[q] ? T(px(i), Y + 90, 30, PRN[q], fg, 500, 'opacity=".8"') : '')).join('')}</g>`; x += X + gp;
     }
-    y += Y + 130;
+    y += Y + 160;
   }
   return [Wd, y - 20, `<rect width="${Wd}" height="${y}" fill="${bg}"/>` + s];
 }
