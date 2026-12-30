@@ -52,11 +52,11 @@ function susunan(g, tajuk) {
     for (const [lab, ...ids] of baris) {
       const w0 = W[ids[0] - 1], X = cw * ids.length, id = 'k' + (++u); let isi = latar(g, w0, X, Y);
       ids.forEach((q, i) => {
-        const w = W[q - 1], k = TINGGI[q], rapat = ids.length > 1 ? cw * (d3 ? .13 : .04) : 0, cx = cw * (i + .5) + (ids.length === 2 ? (i ? -rapat : rapat) : 0);
+        const w = W[q - 1], k = TINGGI[q] * (g === 'W' ? { 3: 1.07, 14: 1.13 }[q] || 1 : 1), rapat = ids.length > 1 ? cw * (g === 'K' ? .13 : .04) : 0, cx = cw * (i + .5) + (ids.length === 2 ? (i ? -rapat : rapat) : 0);
         if (d3) { const h = Y * .97 * k, ww = h * .75; isi += `<filter id="${id}s${i}"><feGaussianBlur stdDeviation="7"/></filter><ellipse cx="${cx}" cy="${Y - 32}" rx="${ww * .27}" ry="15" fill="${g === 'W' ? '#7fe6ff' : '#2a1024'}" opacity="${g === 'W' ? .75 : .4}" filter="url(#${id}s${i})"/><image href="${img(g, w)}" x="${cx - ww / 2}" y="${Y - 32 - h * .945}" width="${ww}" height="${h}"/>`; }
         else { const z = Math.min(cw / 520, .98) * (.80 + .2 * k); isi += `<g transform="translate(${cx} ${Y - 262 * z + (1 - k) * 40}) scale(${z})">${potret(w, g)}</g>`; }
       });
-      s += `<clipPath id="${id}"><rect width="${X}" height="${Y}" rx="26"/></clipPath><g transform="translate(${x} ${y})"><g clip-path="url(#${id})">${isi}</g><rect x="${X / 2 - lab.length * 12.5 - 32}" y="-30" width="${lab.length * 25 + 64}" height="62" rx="31" fill="${g === 'W' ? '#ffb52e' : '#2b1b33'}"/>${T(X / 2, 15, 42, lab, g === 'W' ? '#2b1b33' : '#fff', 700)}${ids.map((q, i) => T(cw * (i + .5) + (ids.length === 2 ? (i ? -1 : 1) * cw * (d3 ? .11 : .03) : 0), Y + 54, 50, W[q - 1].nama, fg)).join('')}</g>`; x += X + gp;
+      s += `<clipPath id="${id}"><rect width="${X}" height="${Y}" rx="26"/></clipPath><g transform="translate(${x} ${y})"><g clip-path="url(#${id})">${isi}</g><rect x="${X / 2 - lab.length * 12.5 - 32}" y="-30" width="${lab.length * 25 + 64}" height="62" rx="31" fill="${g === 'W' ? '#ffb52e' : '#2b1b33'}"/>${T(X / 2, 15, 42, lab, g === 'W' ? '#2b1b33' : '#fff', 700)}${ids.map((q, i) => T(cw * (i + .5) + (ids.length === 2 ? (i ? -1 : 1) * cw * (g === 'K' ? .11 : .03) : 0), Y + 54, 50, W[q - 1].nama, fg)).join('')}</g>`; x += X + gp;
     }
     y += Y + 130;
   }
