@@ -378,7 +378,7 @@ NAMA, SEMUA = zip(*SENARAI)
 if __name__ == '__main__':
     g, ids, out = sys.argv[1:4]; uji = len(sys.argv) > 4; enjin.KASAR = 1.7 if uji else 1; os.makedirs(out, exist_ok=True)
     for i in map(int, ids.split(',')):
-        t = time.time(); kosong(); o = SEMUA[i - 1](g); H = o.tinggi + {1: .35, 18: .3, 14: .3}.get(i, .1); Hf = H + 1.0; c = Hf / 2 - .45
+        t = time.time(); kosong(); o = SEMUA[i - 1](g); H = o.tinggi + {1: .35, 18: .3, 14: 1.3 if g == 'W' else .3, 3: .7 if g == 'W' else .1}.get(i, .1); Hf = H + 1.0; c = Hf / 2 - .45
         lampu((-5, -9, H + 4), (0, 0, H * .6), 4.5, 1500, (1, .94, .86)); lampu((8, -7, H * .6), (0, 0, H * .5), 7, 480 if g == 'K' else 420, (.86, .9, 1) if g == 'K' else (.65, .8, 1))
         lampu((4, 7, H + 2), (0, 0, H * .7), 4, 900 if g == 'K' else 1500, (1, .96, .9) if g == 'K' else (.6, .82, 1)); lampu((-6, 5, H * .6), (0, 0, H * .6), 3, 350 if g == 'K' else 700, (1, .9, .8) if g == 'K' else (.6, .82, 1))
         w, h = (300, 400) if uji else (960, 1280); D = 30 if g == 'K' else 20; lens = 36 * D / Hf
