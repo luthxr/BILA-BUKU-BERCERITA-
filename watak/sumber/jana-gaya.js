@@ -43,8 +43,8 @@ function banding() { // 18 watak x 4 gaya, dua blok
   return [Wd, y, `<rect width="${Wd}" height="${y}" fill="#fff8ea"/>` + s];
 }
 // Susunan keluarga: setiap kumpulan berkongsi satu latar
-const KUMP = [[['Pencerita', 1], ['Keluarga Tok Wan', 2, 16, 4], ['Nek Yah dan anak', 5, 15]], [['Keluarga Ammar dan Amira', 19, 6, 8, 20], ['Tok Mat dan anak', 3, 14]], [['Keluarga Noh dan Nuha', 21, 7, 9, 22], ['Kembar', 12, 13]], [['Remaja', 10, 11], ['Orang jahat (munafik)', 17, 18]]];
-const PRN = { 2: 'Ayah', 4: 'Ibu', 16: 'Anak', 5: 'Ibu, janda', 15: 'Anak', 19: 'Ayah', 20: 'Ibu', 6: 'Anak', 8: 'Anak', 3: 'Ayah, duda', 14: 'Anak', 21: 'Ayah', 22: 'Ibu', 7: 'Anak', 9: 'Anak' };
+const KUMP = [[['Pencerita', 1], ['Keluarga Tok Wan', 2, 16, 4], ['Nek Yah dan anak', 5, 15]], [['Keluarga Amar dan Amira', 19, 6, 8, 20], ['Tok Mat dan anak', 3, 14]], [['Keluarga Noh dan Nuha', 21, 7, 9, 22], ['Kembar', 12, 13]], [['Remaja', 10, 11], ['Orang jahat (munafik)', 17, 18]]];
+const PRN = { 2: 'Ayah', 4: 'Ibu', 16: 'Anak', 5: 'Ibu, janda', 15: 'Anak', 19: 'Abi', 20: 'Umi', 6: 'Anak', 8: 'Anak', 3: 'Ayah, duda', 14: 'Anak', 21: 'Abi', 22: 'Umi', 7: 'Anak', 9: 'Anak' };
 const TINGGI = { 1: 1, 2: .95, 3: .95, 4: .9, 5: .9, 6: .74, 7: .72, 8: .73, 9: .70, 10: .93, 11: .95, 12: .9, 13: .9, 14: .93, 15: .99, 16: .93, 17: .99, 18: .93, 19: .98, 20: .92, 21: .98, 22: .92 };
 function susunan(g, tajuk) {
   const d3 = g === 'W' || g === 'K', Wd = 2900, gp = 34, Y = d3 ? 700 : 520, fg = g === 'W' ? '#fff' : '#2b1b33', bg = { L: '#fff3d9', N: '#f3f0fa', W: '#0b1f4e', K: '#fff3c9' }[g]; let y = 190, s = T(Wd / 2, 118, 88, 'Bila Buku Bercerita: ' + tajuk, fg);
