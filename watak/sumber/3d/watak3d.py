@@ -307,7 +307,7 @@ def w13(g):  # Noh
     mesh(o, lambda p: np.minimum(torus(p, c, .33, .05), cap(p, w + A(0, -.12, -.25), c - A(0, 0, .36), .055, .045)), w - .6, w + 1.3, .014, lambda p: cat(warna(p, '#d9a03a'), p[:, 2] < c[2] - .42, '#7a3b22'), 'kilat'); mesh(o, lambda p: ell(p, c, (.32, .05, .32)), c - .4, c + .4, .013, '#e6f6ff', 'kaca')
     o.tapak(1, 'buka' if W else 'santai', sk, (-.1, 1, 0) if W else (-1, .2, .2)); return o
 
-def w14(g):  # Noha
+def w14(g):  # Nuha
     W = g == 'W'; sk = '#c98f66'; o = Orang(g, 2.45 if W else 2.95, 1.18 if W else 1.0, .70, (5, -6, 10) if W else (0, 0, 0), (-5, 7, -6) if W else (0, 6, 6), .35 if W else 0)
     if W: o.tgn((.85, -.25, .3), (.35, -.2, 1), 1); o.tgn((-.85, -.1, -.2), (-.6, -.3, .75), -1)
     else: o.tgn((.6, -.4, -.8), (.0, -.7, .85), 1); o.tgn((-.45, 0, -1), (-.05, -.25, -1), -1)
@@ -320,7 +320,7 @@ def w14(g):  # Noha
     def bg(p): a = np.arctan2(p[:, 2], p[:, 0]); a = (a + math.pi / 8) % (math.pi / 4) - math.pi / 8; r = np.hypot(p[:, 0], p[:, 2]); q = np.stack([r * np.cos(a), p[:, 1], r * np.sin(a)], 1); return smin(ell(q, (.24, 0, 0), (.17, .05, .095)), ell(p, (0, -.03, 0), (.13, .08, .13)), .02)
     bina(bg, (-.5, -.2, -.5), (.5, .15, .5), .012, lambda p: cat(warna(p, '#ff7a8a'), 1 - ss(.115, .13, np.hypot(p[:, 0], p[:, 2])), '#ffc83a'), 'kain', o.M @ T(*c) @ R(0, -10)); o.tapak(1, 'buka' if W else 'santai', sk, (-.1, 1, .1) if W else (-1, .2, .2)); return o
 
-def w15(g):  # Haris
+def w15(g):  # Hud
     W = g == 'W'; sk = '#a56a42'; o = Orang(g, 4.45 if W else 5.8, 1.15 if W else .98, .94, (4, -5, 12) if W else (0, 0, 0), (-3, 6, -8) if W else (2, 5, -5), .1 if W else 0)
     if W: o.tgn((.85, -.1, .25), (.3, -.35, 1), 1); o.tgn((-.7, -.35, -.75), (.1, -1, .1), -1)
     else: o.tgn((.42, 0, -1), (.0, -.35, -1), 1); o.tgn((-.55, -.2, -1), (.12, -1, -.05), -1)
@@ -335,7 +335,7 @@ def w15(g):  # Haris
     def bc(p): n = p / np.linalg.norm(p, axis=1)[:, None]; m = (n @ V.T).max(1); return cat(warna(p, '#fbfaf5'), ss(.925, .932, m), '#1c1c24')
     bina(lambda p: np.linalg.norm(p, axis=1) - .50, (-.6,) * 3, (.6,) * 3, .013, bc, 'kilat', B); return o
 
-def w16(g):  # Hawa
+def w16(g):  # Laila
     W = g == 'W'; sk = '#b97f58'; o = Orang(g, 4.0 if W else 5.2, 1.15 if W else .98, .90, (3, 3, -8) if W else (0, 0, 0), (0, -6, 6) if W else (2, -5, -5))
     if W: o.tgn((.6, -.5, -.6), (-.25, -.8, .75), 1); o.tgn((-.9, -.2, .15), (-.3, -.3, 1), -1)
     else: o.tgn((.55, -.35, -.95), (-.62, -.9, .32), 1); o.tgn((-.55, -.35, -.95), (.62, -.9, .32), -1)
@@ -373,7 +373,7 @@ def w18(g):  # Cikgu Mariam
         x, z = p[:, 0], p[:, 2]; c = warna(p, '#2f6b4c'); c = cat(c, np.maximum(np.abs(x) - .44, np.abs(z) - .54) > 0, '#a8703a'); f = p[:, 1] < -.02; A1 = (np.abs(np.abs(x + .16) * 2.6 + z - .30) < .055) & (z > -.02) & (z < .32) | ((np.abs(z - .10) < .022) & (np.abs(x + .16) < .07)); b_ = (np.abs(np.hypot(x - .17, z - .08) - .085) < .024) | ((np.abs(x - .09) < .024) & (z > .0) & (z < .32)); return cat(c, f & (A1 | b_ | ((np.abs(z + .22) < .018) & (np.abs(x) < .30)) | ((np.abs(z + .36) < .018) & (np.abs(x) < .2))), '#ffffff')
     bina(lambda p: box(p, (0, 0, 0), (.52, .06, .62), .03), (-.6, -.12, -.7), (.6, .12, .7), .0115, pc, 'kain', m); o.tapak(1, 'santai', sk, (-.2, -1, -.2), (.85, -.4, .2)); return o
 
-SENARAI = [('01-pak-hikayat', w1), ('02-tok-wan', w2), ('03-tok-mat', w11), ('04-nek-som', w3), ('05-nek-yah', w12), ('06-adam', w4), ('07-noh', w13), ('08-aisyah', w5), ('09-noha', w14), ('10-haziq', w6), ('11-haris', w15), ('12-hana', w7), ('13-hawa', w16), ('14-cikgu-mariam', w18), ('15-ustaz-harun', w17), ('16-ustazah-nur', w10), ('17-tuan-durja', w8), ('18-puan-sirna', w9)]
+SENARAI = [('01-pak-hikayat', w1), ('02-tok-wan', w2), ('03-tok-mat', w11), ('04-nek-som', w3), ('05-nek-yah', w12), ('06-ammar', w4), ('07-noh', w13), ('08-amira', w5), ('09-nuha', w14), ('10-amir', w6), ('11-hud', w15), ('12-laili', w7), ('13-laila', w16), ('14-cikgu-mariam', w18), ('15-ustaz-harun', w17), ('16-ustazah-nur', w10), ('17-tuan-durja', w8), ('18-puan-sirna', w9)]
 NAMA, SEMUA = zip(*SENARAI)
 if __name__ == '__main__':
     g, ids, out = sys.argv[1:4]; uji = len(sys.argv) > 4; enjin.KASAR = 1.7 if uji else 1; os.makedirs(out, exist_ok=True)
