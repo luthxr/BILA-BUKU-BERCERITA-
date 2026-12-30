@@ -35,17 +35,17 @@ function helaian(g, tajuk) { // semua watak satu gaya
   W.forEach((w, i) => { const x = gp + i % 6 * (X + gp), y = 165 + (i / 6 | 0) * (Y + 120); s += `<g transform="translate(${x} ${y})">${petak(g, w, X, Y)}${T(X / 2, Y + 50, 46, w.nama, fg)}${T(X / 2, Y + 84, 28, PER[i], fg, 500, 'opacity=".75"')}</g>`; }); return [Wd, Ht, s];
 }
 function banding() { // 18 watak x 4 gaya, dua blok
-  const X = 300, gp = 14, hs = { L: 300, N: 300, W: 400, K: 400 }, Wd = 11 * X + 12 * gp; let y = 160, s = T(Wd / 2, 108, 84, 'Bila Buku Bercerita: ' + W.length + ' watak, 4 gaya', '#2b1b33');
-  for (const blok of [W.slice(0, 11), W.slice(11)]) {
+  const X = 300, gp = 14, hs = { L: 300, N: 300, W: 400, K: 400 }, Wd = 12 * X + 13 * gp; let y = 160, s = T(Wd / 2, 108, 84, 'Bila Buku Bercerita: ' + W.length + ' watak, 4 gaya', '#2b1b33');
+  for (const blok of [W.slice(0, 12), W.slice(12)]) {
     for (const [g] of GAYA) { blok.forEach((w, i) => { s += `<g transform="translate(${gp + i * (X + gp)} ${y})">${petak(g, w, X, hs[g])}</g>`; }); y += hs[g] + gp; }
     blok.forEach((w, i) => { const x = gp + i * (X + gp) + X / 2; s += T(x, y + 40, 42, w.nama, '#2b1b33') + T(x, y + 74, 25, w.per, '#7a5a6e', 500); }); y += 125;
   }
   return [Wd, y, `<rect width="${Wd}" height="${y}" fill="#fff8ea"/>` + s];
 }
 // Susunan keluarga: setiap kumpulan berkongsi satu latar
-const KUMP = [[['Pencerita', 1], ['Keluarga Tok Wan', 2, 16, 4], ['Nek Yah dan anak', 5, 15]], [['Keluarga Amar dan Amira', 19, 6, 8, 20], ['Tok Mat dan anak', 3, 14]], [['Keluarga Noh dan Nuha', 21, 7, 9, 22], ['Kembar', 12, 13]], [['Remaja', 10, 11], ['Orang jahat (munafik)', 17, 18]]];
-const PRN = { 2: 'Ayah', 4: 'Ibu', 16: 'Anak', 5: 'Ibu, janda', 15: 'Anak', 19: 'Abi', 20: 'Umi', 6: 'Anak', 8: 'Anak', 3: 'Ayah, duda', 14: 'Anak', 21: 'Abi', 22: 'Umi', 7: 'Anak', 9: 'Anak' };
-const TINGGI = { 1: 1, 2: .95, 3: .95, 4: .9, 5: .9, 6: .74, 7: .72, 8: .73, 9: .70, 10: .93, 11: .95, 12: .9, 13: .9, 14: .93, 15: .99, 16: .93, 17: .99, 18: .93, 19: .98, 20: .92, 21: .98, 22: .92 };
+const KUMP = [[['Pencerita', 1], ['Keluarga Tok Wan', 2, 16, 4], ['Nek Yah dan anak', 5, 15]], [['Keluarga Amar dan Amira', 19, 6, 8, 20], ['Tok Mat dan anak', 3, 14]], [['Keluarga Nuh dan Nuha', 21, 7, 9, 22], ['Remaja', 10, 11]], [['Keluarga si kembar Laili dan Laila', 23, 12, 13, 24], ['Orang jahat (munafik)', 17, 18]]];
+const PRN = { 2: 'Ayah', 4: 'Ibu', 16: 'Anak', 5: 'Ibu, janda', 15: 'Anak', 19: 'Abi', 20: 'Umi', 6: 'Anak', 8: 'Anak', 3: 'Ayah, duda', 14: 'Anak', 21: 'Abi', 22: 'Umi', 7: 'Anak', 9: 'Anak', 23: 'Ayah', 24: 'Ibu', 12: 'Anak kembar', 13: 'Anak kembar' };
+const TINGGI = { 1: 1, 2: .95, 3: .95, 4: .9, 5: .9, 6: .74, 7: .72, 8: .73, 9: .70, 10: .93, 11: .95, 12: .9, 13: .9, 14: .93, 15: .99, 16: .93, 17: .99, 18: .93, 19: .98, 20: .92, 21: .98, 22: .92, 23: .97, 24: .91 };
 function susunan(g, tajuk) {
   const d3 = g === 'W' || g === 'K', Wd = 2900, gp = 34, Y = d3 ? 700 : 520, fg = g === 'W' ? '#fff' : '#2b1b33', bg = { L: '#fff3d9', N: '#f3f0fa', W: '#0b1f4e', K: '#fff3c9' }[g]; let y = 190, s = T(Wd / 2, 118, 88, 'Bila Buku Bercerita: ' + tajuk, fg);
   for (const baris of KUMP) {
