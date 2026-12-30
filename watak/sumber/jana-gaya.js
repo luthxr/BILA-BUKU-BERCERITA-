@@ -42,12 +42,32 @@ function banding() { // 18 watak x 4 gaya, dua blok
   }
   return [Wd, y, `<rect width="${Wd}" height="${y}" fill="#fff8ea"/>` + s];
 }
+// Susunan keluarga: setiap kumpulan berkongsi satu latar
+const KUMP = [[['Pencerita', 1], ['Suami isteri', 2, 4], ['Duda', 3], ['Janda', 5]], [['Adik-beradik', 7, 9], ['Adik-beradik', 6, 8], ['Kembar', 12, 13]], [['Remaja', 10, 11], ['Pengajar', 14, 15, 16], ['Orang jahat (munafik)', 17, 18]]];
+const TINGGI = { 1: 1, 2: .95, 3: .95, 4: .9, 5: .9, 6: .74, 7: .72, 8: .73, 9: .70, 10: .93, 11: .95, 12: .9, 13: .9, 14: .93, 15: .99, 16: .93, 17: .99, 18: .93 };
+function susunan(g, tajuk) {
+  const d3 = g === 'W' || g === 'K', Wd = 2900, gp = 34, Y = d3 ? 700 : 520, fg = g === 'W' ? '#fff' : '#2b1b33', bg = { L: '#fff3d9', N: '#f3f0fa', W: '#0b1f4e', K: '#fff3c9' }[g]; let y = 190, s = T(Wd / 2, 118, 88, 'Bila Buku Bercerita: ' + tajuk, fg);
+  for (const baris of KUMP) {
+    const n = baris.reduce((t, k) => t + k.length - 1, 0), cw = (Wd - gp * (baris.length + 1)) / n; let x = gp;
+    for (const [lab, ...ids] of baris) {
+      const w0 = W[ids[0] - 1], X = cw * ids.length, id = 'k' + (++u); let isi = latar(g, w0, X, Y);
+      ids.forEach((q, i) => {
+        const w = W[q - 1], k = TINGGI[q], rapat = ids.length > 1 ? cw * (d3 ? .13 : .04) : 0, cx = cw * (i + .5) + (ids.length === 2 ? (i ? -rapat : rapat) : 0);
+        if (d3) { const h = Y * .97 * k, ww = h * .75; isi += `<filter id="${id}s${i}"><feGaussianBlur stdDeviation="7"/></filter><ellipse cx="${cx}" cy="${Y - 32}" rx="${ww * .27}" ry="15" fill="${g === 'W' ? '#7fe6ff' : '#2a1024'}" opacity="${g === 'W' ? .75 : .4}" filter="url(#${id}s${i})"/><image href="${img(g, w)}" x="${cx - ww / 2}" y="${Y - 32 - h * .945}" width="${ww}" height="${h}"/>`; }
+        else { const z = Math.min(cw / 520, .98) * (.80 + .2 * k); isi += `<g transform="translate(${cx} ${Y - 262 * z + (1 - k) * 40}) scale(${z})">${potret(w, g)}</g>`; }
+      });
+      s += `<clipPath id="${id}"><rect width="${X}" height="${Y}" rx="26"/></clipPath><g transform="translate(${x} ${y})"><g clip-path="url(#${id})">${isi}</g><rect x="${X / 2 - lab.length * 12.5 - 32}" y="-30" width="${lab.length * 25 + 64}" height="62" rx="31" fill="${g === 'W' ? '#ffb52e' : '#2b1b33'}"/>${T(X / 2, 15, 42, lab, g === 'W' ? '#2b1b33' : '#fff', 700)}${ids.map((q, i) => T(cw * (i + .5) + (ids.length === 2 ? (i ? -1 : 1) * cw * (d3 ? .11 : .03) : 0), Y + 54, 50, W[q - 1].nama, fg)).join('')}</g>`; x += X + gp;
+    }
+    y += Y + 130;
+  }
+  return [Wd, y - 20, `<rect width="${Wd}" height="${y}" fill="${bg}"/>` + s];
+}
 (async () => {
   const b = await chromium.launch(), p = await b.newPage();
   const shot = async ([w, h, s], f, omit) => { fs.mkdirSync(path.dirname(f), { recursive: true }); await p.setViewportSize({ width: w, height: Math.ceil(h) }); await p.setContent(`<style>${css}body{margin:0}svg{display:block}</style><svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${s}</svg>`); await p.evaluate(() => document.fonts.ready); await p.screenshot(omit ? { path: f, omitBackground: true } : { path: f, type: 'jpeg', quality: 93 }); };
   for (const [g, d, t] of GAYA) {
     if (!fs.existsSync(D3[g] || '.') ) continue;
-    await shot(helaian(g, t), `${out}/${d}/00-semua.jpg`);
+    await shot(helaian(g, t), `${out}/${d}/00-semua.jpg`); await shot(susunan(g, t.split(': ')[1]), `${out}/${d}/00-susunan-keluarga.jpg`);
     for (const [i, w] of W.entries()) { await shot(kad(g, w, i), `${out}/${d}/${w.id}.jpg`); if (D3[g]) { fs.mkdirSync(`${out}/${d}/lutsinar`, { recursive: true }); fs.copyFileSync(path.join(D3[g], w.id + '.png'), `${out}/${d}/lutsinar/${w.id}.png`); } else await shot([1120, 1160, `<g transform="translate(560 590) scale(2)">${potret(w, g)}</g>`], `${out}/${d}/lutsinar/${w.id}.png`, true); }
   }
   await shot(banding(), `${out}/00-banding-4-gaya.jpg`); await b.close();

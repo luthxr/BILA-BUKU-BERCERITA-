@@ -92,10 +92,10 @@ def w3(g):
     W = g == 'W'; sk = '#c08a63'; o = Orang(g, 3.7 if W else 4.8, 1.2 if W else 1, 1.0, (4, 0, -8) if W else (3, 0, 0), (0, 7, 5) if W else (4, -5, -5))
     if W: o.tgn((.55, -.3, -.9), (-.05, -1, -.12), 1); o.tgn((-.85, -.35, -.1), (-.15, -.35, 1), -1)
     else: o.tgn((.55, -.3, -1), (-.62, -1, -.28), 1); o.tgn((-.55, -.3, -1), (.62, -1, -.28), -1)
-    def cl(p): c = warna(p, '#c4657c'); a, m = bunga(p, .46, .145, 1.05, o.lengan_m(p)); return cat(cat(c, a, '#fadfd6'), m, '#e6a93c')
+    def cl(p): c = warna(p, '#6d9468'); a, m = bunga(p, .46, .145, 1.05, o.lengan_m(p)); return cat(cat(c, a, '#fadfd6'), m, '#e6a93c')
     def sk_(p): c = warna(p, '#523262'); a, m = bunga(p, .36, .14, .9); return cat(cat(c, a, '#e59a45'), m, '#fbe6b4')
     pakaian([(.28, .95, .74), (o.Sz * .3, .92, .70), (o.Sz * .5, .85, .62)], [], None, sk_, folds=(.03, 6, 2), M=o.M); kurung(o, 0, o.Sz * .33, (.35, .36, .40), cl); kasut_dua(o, '#7a4a3a', .36)
-    K = kepala(dict(skin=sk, mouth='gigi' if W else 'senyum', old=True, mood='pejam', brow='#b5aaa0', bw=.8, ears=False, cheek=1.15, nose=1.1, exs=.95), o.H); cermin_mata(K, o.H, '#9a6240', .235, .04, .31); kerudung(o, '#efdcc0', corak='#c4657c')
+    K = kepala(dict(skin=sk, mouth='gigi' if W else 'senyum', old=True, mood='pejam', brow='#b5aaa0', bw=.8, ears=False, cheek=1.15, nose=1.1, exs=.95), o.H); cermin_mata(K, o.H, '#9a6240', .235, .04, .31); kerudung(o, '#efdcc0', corak='#6d9468')
     if W: w = o.arms[0][2] + o.arms[0][3] * .4; o.tapak(0, 'genggam', sk, (0, .1, 1)); o.tapak(1, 'buka', sk, (-.1, 1, 0))
     else: w = (o.arms[0][2] + o.arms[1][2]) / 2 + A(0, -.40, -.10); [o.tapak(i, 'genggam', sk, (0, -.25, 1), (-s * .35, -1, -.1)) for i, s in ((0, 1), (1, -1))]
     m = T(w[0], w[1] - .02, w[2] - 1.12) @ Sk(.9)
@@ -122,12 +122,12 @@ def w4(g):
     K = kepala(dict(skin=sk, mouth='gigi', eye=1.32 if W else 1.18, brow='#21120e', nose=.82, cheek=1.22, jaw=1.08, mws=1.08, mhs=1.1), o.H); rambut(o.H, '#2a1915', 'budak'); o.tapak(0, 'buka', sk, (.1, 1, -.1)); o.tapak(1, 'genggam' if W else 'santai', sk, (-1, .2, .2)); return o
 
 def w5(g):
-    W = g == 'W'; sk = '#cf9870'; b = '#4fa898'; o = Orang(g, 2.65 if W else 3.2, 1.18 if W else 1.0, .70, (6, 6, -10) if W else (0, 0, 0), (-6, -7, 6) if W else (0, -6, -5), .35 if W else 0)
+    W = g == 'W'; sk = '#c08457'; b = '#f0a92c'; o = Orang(g, 2.65 if W else 3.2, 1.18 if W else 1.0, .70, (6, 6, -10) if W else (0, 0, 0), (-6, -7, 6) if W else (0, -6, -5), .35 if W else 0)
     if W: o.tgn((.7, -.45, -.5), (-.55, -1, .15), 1); o.tgn((-.85, -.2, .35), (-.4, -.2, 1), -1)
     else: o.tgn((.6, -.5, -.95), (-.85, -.75, .22), 1); o.tgn((-.6, -.5, -1), (.85, -.75, .02), -1)
     def cl(p):
         u = np.arctan2(p[:, 0], -p[:, 1]) * .8; row = np.floor(p[:, 2] / .27); d = np.hypot((((u + (row % 2) * .135) / .27) % 1 - .5) * .27, ((p[:, 2] / .27) % 1 - .5) * .27); h = o.Sz * .33; return cat(cat(warna(p, b), 1 - ss(.038, .056, d), '#fff5d6'), o.hujung(p, .07) | ((p[:, 2] < h + .16) & (p[:, 2] > h + .08)), '#fff5d6')
-    pakaian([(.24, .78, .64), (o.Sz * .3, .68, .54), (o.Sz * .5, .60, .46)], [], None, lambda p: cat(warna(p, '#e2795a'), (p[:, 2] < .46) & (p[:, 2] > .37), '#fbe3b8'), folds=(.05, 7, 2), M=o.M); kurung(o, 0, o.Sz * .33, (.27, .27, .30), cl, 1.12, (.045, 7, .3)); kasut_dua(o, '#a2364e', .27, .82)
+    pakaian([(.24, .78, .64), (o.Sz * .3, .68, .54), (o.Sz * .5, .60, .46)], [], None, lambda p: cat(warna(p, '#2f66a6'), (p[:, 2] < .46) & (p[:, 2] > .37), '#fbe3b8'), folds=(.05, 7, 2), M=o.M); kurung(o, 0, o.Sz * .33, (.27, .27, .30), cl, 1.12, (.045, 7, .3)); kasut_dua(o, '#a2364e', .27, .82)
     K = kepala(dict(skin=sk, mouth='gigi', eye=1.3 if W else 1.16, brow='#33201a', bw=.75, nose=.78, cheek=1.2, ears=False, lash=True, exs=.96, lip='#cf6a62'), o.H); kerudung(o, '#f3a3b4', labuh=.42 if W else .5, bahu=1.0 if W else 1.05, corak='#ffffff')
     if W: w = o.arms[0][2]; buku(o.M @ T(w[0] - .38, w[1] - .30, w[2] + .12) @ R(1, -10), .85, 1.1, .2, '#2f5aa6'); o.tapak(0, 'santai', sk, (.3, -1, 0), (-1, -.15, .1)); o.tapak(1, 'buka', sk, (-.1, 1, -.1))
     else: y = min(o.arms[0][2][1], o.arms[1][2][1]) - .02; buku(o.M @ T(0, y - .05, o.Sz * .60) @ R(1, -7) @ R(0, -6), .95, 1.22, .2, '#2f5aa6'); o.tapak(0, 'santai', sk, (.1, -1, .1), (-1, -.42, .1)); o.tapak(1, 'santai', sk, (-.1, -1, .1), (1, -.42, .05))
@@ -145,9 +145,6 @@ def w6(g):
     Z = o.Sz
     mesh(o, lambda p: smin(tube(p, [(.0, -.52, Z - .22), (.40, -.30, Z + .02), (.50, .15, Z + .14), (.0, .52, Z + .16), (-.50, .15, Z + .14), (-.40, -.30, Z + .02), (.0, -.52, Z - .22)], [.11, .17, .20, .26, .20, .17, .11], .1), ell(p, (0, .62, Z - .12), (.55, .24, .42)), .15), (-.85, -.85, Z - .7), (.85, 1.05, Z + .6), .024, '#28694a', 'kain')
     for s in (-1, 1): mesh(o, lambda p: tube(p, [(s * .16, -.62, Z - .24), (s * .19, -.72, Z - .55), (s * .17, -.74, Z - .95)], [.028] * 3), (s * .17 - .15, -.95, Z - 1.1), (s * .17 + .15, -.45, Z - .1), .014, '#f3ecdc', 'kain')
-    fk = [(.52, -.34, Z + .12), (.60, .10, Z + .24), (.42, .55, Z + .30), (0, .74, Z + .32), (-.42, .55, Z + .30), (-.60, .10, Z + .24), (-.52, -.34, Z + .12)]
-    mesh(o, lambda p: tube(p, fk, [.05] * 7), (-.8, -.6, Z - .2), (.8, 1, Z + .6), .02, '#22283c', 'kilat')
-    for s in (-1, 1): mesh(o, lambda p: np.minimum(ell(p, (s * .50, -.50, Z + .02), (.22, .13, .26)), ell(p, (s * .50, -.58, Z + .01), (.15, .10, .18))), (s * .5 - .35, -.8, Z - .4), (s * .5 + .35, -.2, Z + .4), .017, lambda p: cat(warna(p, '#eeb02e'), p[:, 1] < -.645, '#22283c'), 'kilat')
     hz = h + .05; legs = [((.36, 0, hz), (.62, -.85, hz - .55), (.62, -.60, .42), 6, -14), ((-.36, 0, hz), (-.48, .20, 1.1), (-.60, 1.0, .55), -6, 48)] if W else [((.36, 0, hz), (.44, -.05, 1.55), (.46, 0, .32), 16, 0), ((-.36, 0, hz), (-.44, -.05, 1.55), (-.46, 0, .32), -16, 0)]
     kaki(legs, '#26375e', '#d1452f', (.40, .33, .29), o.M, 1.0)
     K = kepala(dict(skin=sk, mouth='gigi' if W else 'senyum', eye=1.15 if W else 1.0, brow='#1c1110', bw=1.15, jaw=.95, cheek=.92), o.H); rambut(o.H, '#1f1416', 'remaja')
@@ -156,14 +153,19 @@ def w6(g):
     if not W: o.tapak(0, 'santai', sk, (.3, -1, .2))
     o.tapak(1, 'genggam', sk, (-1, .1, .1)); buku(o.M @ T(w[0] + .02, w[1] - .05, w[2] - (.42 if not W else .1)) @ R(2, 70) @ R(0, 8), .8, 1.1, .2, '#b5452f'); return o
 
-def w7(g):
+def kamera(B):
+    bina(lambda p: np.minimum(np.minimum(box(p, (0, 0, 0), (.46, .16, .28), .06), box(p, (0, 0, .30), (.17, .13, .10), .04)), cyl(p, (.31, 0, .30), .07, .05, .02)), (-.6, -.3, -.4), (.6, .3, .5), .0135, lambda p: cat(warna(p, '#24242e'), np.abs(p[:, 2] + .02) < .13, '#8a5a3a'), 'kilat', B)
+    bina(lambda p: np.maximum(cyl(p[:, [0, 2, 1]], (0, 0, -.24), .22, .13, .03), -cyl(p[:, [0, 2, 1]], (0, 0, -.36), .16, .06, .02)), (-.3, -.5, -.3), (.3, 0, .3), .012, '#c9ccd4', 'logam', B); bina(lambda p: ell(p, (0, -.29, 0), (.16, .05, .16)), (-.25, -.4, -.25), (.25, -.2, .25), .011, '#1c3a6a', 'mata', B)
+def w7(g, kembar=False):  # Laili & Laila: kembar, muka dan potongan baju sama
     W = g == 'W'; sk = '#cb966d'; o = Orang(g, 4.1 if W else 5.3, 1.15 if W else .98, .88, (0, 4, -8) if W else (0, 0, 0), (0, -7, 6) if W else (2, 5, 5))
-    if W: o.tgn((.75, -.4, -.2), (.1, -.45, 1), 1); o.tgn((-.6, -.45, -.8), (.55, -1, .25), -1)
+    if kembar and W: o.tgn((.6, -.5, -.6), (-.25, -.8, .75), 1); o.tgn((-.9, -.2, .15), (-.3, -.3, 1), -1)
+    elif kembar: o.tgn((.55, -.35, -.95), (-.62, -.9, .32), 1); o.tgn((-.55, -.35, -.95), (.62, -.9, .32), -1)
+    elif W: o.tgn((.75, -.4, -.2), (.1, -.45, 1), 1); o.tgn((-.6, -.45, -.8), (.55, -1, .25), -1)
     else: o.tgn((.42, .0, -1), (.02, -.4, -1), 1); o.tgn((-.55, -.3, -1), (.55, -1, .25), -1)
-    pr = o.baju(.26, 1.18, .90, .82); c1 = '#5068b4'
+    pr = o.baju(.26, 1.18, .90, .82); c1 = '#b8405c' if kembar else '#5068b4'
     def bg(p): return (p[:, 0] * .74 + (p[:, 2] - o.Sz * .72) * .67)
     def cl(p):
-        x, z = np.abs(p[:, 0]), p[:, 2]; ln = o.lengan_m(p); fr = (p[:, 1] < 0) & ~ln; v = .26 + .20 * ss(o.Sz, 0, z); c = warna(p, c1); c = cat(c, (~ln & (z < 1.0)) | (fr & (x < v)), '#f1e4cc'); c = cat(c, fr & (x >= v) & (x < v + .08) & (z > 1.0), '#93a5de'); return c
+        x, z = np.abs(p[:, 0]), p[:, 2]; ln = o.lengan_m(p); fr = (p[:, 1] < 0) & ~ln; v = .26 + .20 * ss(o.Sz, 0, z); c = warna(p, c1); c = cat(c, (~ln & (z < 1.0)) | (fr & (x < v)), '#f1e4cc'); c = cat(c, fr & (x >= v) & (x < v + .08) & (z > 1.0), '#eba3b2' if kembar else '#93a5de'); return c
     def ub(p, d): x, z = np.abs(p[:, 0]), p[:, 2]; v = .26 + .20 * ss(o.Sz, 0, z); return d - .05 * np.maximum(ss(v, v + .04, x) * (p[:, 1] < 0), (p[:, 1] >= 0)) * ss(.98, 1.02, z)
     pakaian(pr, o.arms, (.32, .32, .34), cl, folds=(.045, 7, .9), M=o.M, ubah=ub)
     zz = np.linspace(0, 1, 9); st = []
@@ -172,7 +174,10 @@ def w7(g):
     bx = A(1.08, -.35, o.Sz * .42)
     mesh(o, lambda p: np.minimum(box(p, bx, (.46, .18, .38), .09), np.maximum(box(p, bx + A(0, -.05, .12), (.48, .19, .28), .09), (bx[2] - .02 - .12 * np.sqrt(np.maximum(0, 1 - ((p[:, 0] - bx[0]) / .5) ** 2))) - p[:, 2])), bx - A(.7, .5, .6), bx + A(.7, .5, .6), .018, lambda p: cat(warna(p, '#a8632f'), np.hypot(p[:, 0] - bx[0], p[:, 2] - bx[2] + .06) < .06, '#f0c860'), 'kilat')
     kasut_dua(o, '#f3eee2', .34, 1, '#c9b79a')
-    K = kepala(dict(skin=sk, mouth='gigi' if W else 'senyum', eye=1.18 if W else 1.02, brow='#33201a', bw=.75, nose=.85, ears=False, lash=True, exs=.95, lip='#c8565a', jaw=.95), o.H); kerudung(o, '#8670c4', labuh=.40 if W else .6, bahu=1.05 if W else 1.12)
+    K = kepala(dict(skin=sk, mouth='gigi', eye=1.18 if W else 1.02, brow='#33201a', bw=.75, nose=.85, ears=False, lash=True, exs=.95, lip='#c8565a', jaw=.95), o.H); kerudung(o, '#f08a9c' if kembar else '#8670c4', labuh=.40 if W else .6, bahu=1.05 if W else 1.12)
+    if kembar:
+        w = o.arms[0][2]; kamera(o.M @ T(*(A(w[0] - .30, w[1] - .42, w[2] + .30) if W else A(0, w[1] - .28, w[2] + .22))) @ R(0, 6))
+        o.tapak(0, 'santai', sk, (.4, -.7, -.5), (-.8, -.6, .2)); o.tapak(1, 'buka' if W else 'santai', sk, (-.1, 1, -.1) if W else (-.4, -.7, -.5), None if W else (.8, -.6, .2)); return o
     w = o.arms[1][2]; m = o.M @ T(w[0] + .30, w[1] - .30, w[2] + .28) @ R(1, 8) @ R(0, -14)
     def sk2(p):
         x, z = p[:, 0], p[:, 2]; c = warna(p, '#fffaf0'); f = p[:, 1] < -.05; c = cat(c, z > .46, '#dd5f58'); r = np.hypot(x, z + .05); star = np.abs(r - .22 * (1 + .25 * np.cos(5 * np.arctan2(z + .05, x)))) < .022; return cat(c, f & (star | ((np.abs(z + .42) < .02) & (np.abs(x) < .28))), '#4d4470')
@@ -237,35 +242,28 @@ def kolar(o, c): Z = o.Sz; b = o.b; mesh(o, lambda p: np.maximum(np.abs(np.hypot
 
 def w8(g):  # Tuan Durja: nampak alim, tapi licik
     W = g == 'W'; sk = '#ae7c58'; G = '#caa040'; o = Orang(g, 4.6 if W else 5.8, 1.15 if W else .98, 1.02, (5, 3, -8) if W else (3, 0, 0), (7, -5, 10) if W else (7, 4, 8))
-    if W: o.tgn((.65, -.35, -.75), (-.05, -.75, .85), 1); o.tgn((-.6, -.3, -.85), (.35, -1, -.1), -1)
-    else: o.tgn((.55, -.3, -.95), (-.12, -.8, .8), 1); o.tgn((-.55, -.2, -1), (.40, -1, -.15), -1)
+    if W: o.tgn((.6, -.45, -.9), (-.66, -.8, .42), 1); o.tgn((-.6, -.45, -.9), (.66, -.8, .30), -1)
+    else: o.tgn((.5, .05, -1), (.0, -.2, -1), 1); o.tgn((-.6, -.4, -.9), (.75, -.62, .62), -1)
     pr = o.baju(.22, 1.22, .94, .86); v = .34
     def cl(p):
         ln = o.lengan_m(p); fr = (p[:, 1] < 0) & ~ln; x = np.abs(p[:, 0]); c = warna(p, '#2a2029'); c = cat(c, fr & (x < v), '#ece7da'); c = cat(c, fr & (x >= v) & (x < v + .10), G); c = cat(c, fr & (x >= v + .14) & (x < v + .165), G); return cat(c, o.hujung(p, .10), G)
     pakaian(pr, o.arms, (.36, .40, .52), cl, folds=(.05, 7, .5), M=o.M, ubah=lambda p, d: d - .045 * ss(v, v + .05, np.abs(p[:, 0])) * (p[:, 1] < 0)); o.butang([(0, o.Sz * q) for q in (.90, .83, .76)], prof=pr, c='#e8e2d0'); kasut_dua(o, '#1c1518', .36)
     K = kepala(dict(skin=sk, mouth='sinis', mood='jahat', licik=True, chin=.10, brow='#1d1416', bw=1.0, nose=1.2, iris='#5a3a1c', eye=1.18 if W else 1.05, jaw=.88, gaze=(-.055, -.01), old=True), o.H); misai(K, o.H, '#231a1c', w=.30, tebal=.55, runcing=True); rambut_tepi(o, K, '#2a2022'); topi(o, 'putih')
-    w = o.arms[0][2] + o.arms[0][3] * .4; o.tapak(0, 'genggam', sk, (.5, 1, .1)); tasbih(o, T(w[0] - .02, w[1] - .30, w[2] + .02), '#1d6b4a', 1.15)
-    w = o.arms[1][2] + o.arms[1][3] * .35; o.tapak(1, 'santai', sk, (-.1, .1, -1), (.35, -1, .1)); B = o.M @ T(w[0] + .10, w[1] - .22, w[2] + .30) @ Sk(.95)
-    def ug(p): x, y, z = p.T; th = np.arctan2(y, x); d = smin(ell(p, (0, 0, .02), (.44, .40, .38)), cap(p, (0, 0, .25), (0, 0, .46), .13, .13), .14); d = smin(d, ell(p, (0, 0, .60), (.26, .25, .10)), .08); return d + .018 * np.cos(th * 9) * ss(.05, .45, z)
-    bina(ug, (-.6, -.6, -.5), (.6, .6, .85), .016, '#8a5a2c', 'kain', B); bina(lambda p: torus(p, (0, 0, .46), .16, .035, 2), (-.3, -.3, .35), (.3, .3, .6), .012, G, 'logam', B)
-    for x, z, r in ((-.16, .66, 20), (.12, .70, -25), (.0, .74, 5)): bina(lambda p: cyl(p[:, [0, 2, 1]], (0, 0, 0), .14, .03, .012), (-.2, -.08, -.2), (.2, .08, .2), .010, '#f0c040', 'logam', B @ T(x, -.12, z) @ R(1, r))
+    if W: o.tapak(0, 'santai', sk, (.35, -.9, .2), (-.9, -.25, .30)); o.tapak(1, 'santai', sk, (-.3, -.9, .1), (.9, -.45, .28))
+    else: o.tapak(0, 'santai', sk, (1, .1, 0)); o.tapak(1, 'santai', sk, (-.2, -1, .1), (.95, .05, .35))
     return o
 
 def w9(g):  # Puan Sirna: bermuka dua, pegang topeng senyum
     W = g == 'W'; sk = '#c4946f'; G = '#d0a53c'; o = Orang(g, 4.2 if W else 5.35, 1.15 if W else .98, .92, (3, -3, 8) if W else (0, 0, 0), (5, 5, -10) if W else (5, -4, -8))
-    if W: o.tgn((.8, -.35, -.25), (.20, -.45, 1), 1); o.tgn((-.6, -.35, -.85), (.45, -1, .0), -1)
-    else: o.tgn((.7, -.35, -.7), (.10, -.55, 1), 1); o.tgn((-.55, -.3, -1), (.55, -1, .05), -1)
+    if W: o.tgn((.55, -.55, -.75), (-.30, -.42, 1), 1); o.tgn((-1, .1, -.62), (.72, -.62, -.38), -1)
+    else: o.tgn((.55, -.35, -1), (-.66, -.75, .12), 1); o.tgn((-.55, -.35, -1), (.66, -.75, .0), -1)
     pr = o.baju(.24, 1.25, .90, .80)
     def cl(p): z = p[:, 2]; ln = o.lengan_m(p); c = warna(p, '#3c2347'); c = cat(c, (z < .52) & (z > .44) | ((z < .38) & (z > .35)), G); a, m = bunga(p, .44, .13, 1.1); lw = ss(1.9, .5, z); return cat(cat(c, a * lw * (z > .56), '#8a5a9c'), o.hujung(p, .11), G)
     pakaian(pr, o.arms, (.33, .35, .44), cl, folds=(.055, 7, .4), M=o.M); kasut_dua(o, '#241428', .34)
     K = kepala(dict(skin=sk, mouth='sinis', mood='jahat', licik=True, chin=.05, brow='#2a171c', bw=.75, nose=.9, iris='#4a5a2a', ears=False, lash=True, lip='#a02444', eye=1.2 if W else 1.08, jaw=.90, exs=.94, gaze=(.055, -.01)), o.H); kerudung(o, '#5a3468', labuh=.68 if W else .9, bahu=1.18 if W else 1.26, corak=G)
-    mesh(o, lambda p: np.maximum(np.abs(np.hypot(p[:, 0], p[:, 2]) - .10) - .035, np.abs(p[:, 1]) - .05), (-.2, -.1, -.2), (.2, .1, .2), .01, G, 'logam') if False else None
-    w = o.arms[0][2] + o.arms[0][3] * .4; o.tapak(0, 'genggam', sk, (.15, 1, .1)); B = o.M @ T(w[0] + .05, w[1] - .22, w[2] + 1.02) @ R(1, 8) @ Sk(.95)
-    def tp(p):
-        x, y, z = p.T; e = ell(p, (0, .16, 0), (.52, .36, .64)); d = np.maximum(np.maximum(e, -(e + .07)), y - .12); q = p.copy(); q[:, 0] = np.abs(q[:, 0]); r = np.hypot((q[:, 0] - .20) / .13, (z - .10 + 1.5 * (q[:, 0] - .20) ** 2) / .055) - 1; d = smax(d, -r * .05, .015); s = np.maximum(np.maximum(z - (-.20 + .8 * x * x), (-.36 + 2.0 * x * x) - z), np.abs(x) - .36); return smax(d, -s * .7, .015)
-    def tc(p): x, z = np.abs(p[:, 0]), p[:, 2]; c = warna(p, '#f7ead6'); c = cat(c, np.exp(-(((x - .32) / .09) ** 2 + ((z + .10) / .08) ** 2)) * .7, '#ee8a80'); return cat(c, p[:, 1] > .02, '#7a5a48') if False else c
-    bina(tp, (-.65, -.35, -.75), (.65, .25, .75), .0125, tc, 'kilat', B); mesh(o, lambda p: cap(p, w + A(0, -.12, -.35), w + A(.04, -.14, .60), .045), w - .6, w + .9, .015, G, 'logam')
-    w = o.arms[1][2] + o.arms[1][3] * .4; o.tapak(1, 'genggam', sk, (-.2, .2, 1)); tasbih(o, T(w[0] + .05, w[1] - .18, w[2] - .10), '#8c1f3c', 1.1); return o
+    if W: o.tapak(0, 'santai', sk, (.5, -.2, .1), (-.35, -.25, 1)); o.tapak(1, 'santai', sk, (-.4, -1, .3))
+    else: o.tapak(0, 'santai', sk, (.3, -1, .1), (-.95, -.25, -.05)); o.tapak(1, 'santai', sk, (-.3, -1, .1), (.95, -.42, -.10))
+    return o
 
 def w11(g):  # Tok Mat
     W = g == 'W'; sk = '#a86f48'; b = '#8c3140'; o = Orang(g, 3.7 if W else 4.8, 1.2 if W else 1, 1.12, (0, 3, -7) if W else (0, 0, 0), (0, 6, 7) if W else (2, -5, -5))
@@ -295,20 +293,20 @@ def w12(g):  # Nek Yah
     mesh(o, lambda p: np.minimum(cap(p, a, e, .04, .045), np.maximum(ell(p, e + A(.04, -.04, .20), (.23, .14, .27)), -ell(p, e + A(.04, -.16, .20), (.19, .12, .22)))), w - .7, w + 1.5, .014, '#a8703a', 'kilat'); return o
 
 def w13(g):  # Noh
-    W = g == 'W'; sk = '#b57a4e'; o = Orang(g, 2.55 if W else 3.1, 1.2 if W else 1.02, .72, (0, 5, -10) if W else (0, 0, 0), (-5, -7, 8) if W else (0, -6, -5))
+    W = g == 'W'; sk = '#c0875b'; o = Orang(g, 2.55 if W else 3.1, 1.2 if W else 1.02, .72, (0, 5, -10) if W else (0, 0, 0), (-5, -7, 8) if W else (0, -6, -5))
     if W: o.tgn((.6, -.5, -.6), (.1, -.8, .8), 1); o.tgn((-.9, -.1, .1), (-.3, -.3, 1), -1)
     else: o.tgn((.55, -.35, -.9), (.05, -.8, .75), 1); o.tgn((-.42, 0, -1), (-.03, -.25, -1), -1)
-    h = o.Sz * .40; pr = o.baju(h, 1.0, .94, .86); b = '#3f63b8'
-    def cl(p): fr = (p[:, 1] < 0) & ~o.lengan_m(p); return cat(warna(p, b), fr & (np.abs(p[:, 0]) < .016) & (p[:, 2] > o.Sz * .68), '#1c2f66')
-    pakaian(pr, o.arms, (.27, .26, .27), cl, folds=(.03, 6, .1), M=o.M); o.butang([(0, o.Sz * q) for q in (.92, .83, .74)], prof=pr, r=.045); kolar(o, '#5a7fd6')
-    seluar(o, h, '#34549e', '#3a2a26', W)
+    h = o.Sz * .40; pr = o.baju(h, 1.0, .94, .86); b = '#8a5cc0'
+    def cl(p): fr = (p[:, 1] < 0) & ~o.lengan_m(p); return cat(warna(p, b), fr & (np.abs(p[:, 0]) < .016) & (p[:, 2] > o.Sz * .68), '#4a2a78')
+    pakaian(pr, o.arms, (.27, .26, .27), cl, folds=(.03, 6, .1), M=o.M); o.butang([(0, o.Sz * q) for q in (.92, .83, .74)], prof=pr, r=.045); kolar(o, '#ffc94a')
+    seluar(o, h, '#6d45a0', '#3a2a26', W)
     K = kepala(dict(skin=sk, mouth='gigi', eye=1.34 if W else 1.2, brow='#21120e', nose=.85, cheek=1.32, jaw=1.14, mhs=1.1), o.H); rambut_tepi(o, K, '#241613'); topi(o, 'putih')
     w = o.arms[0][2] + o.arms[0][3] * .35; o.tapak(0, 'genggam', sk, (.1, 1, .1)); c = w + A(.05, -.18, .72)
     mesh(o, lambda p: np.minimum(torus(p, c, .33, .05), cap(p, w + A(0, -.12, -.25), c - A(0, 0, .36), .055, .045)), w - .6, w + 1.3, .014, lambda p: cat(warna(p, '#d9a03a'), p[:, 2] < c[2] - .42, '#7a3b22'), 'kilat'); mesh(o, lambda p: ell(p, c, (.32, .05, .32)), c - .4, c + .4, .013, '#e6f6ff', 'kaca')
     o.tapak(1, 'buka' if W else 'santai', sk, (-.1, 1, 0) if W else (-1, .2, .2)); return o
 
 def w14(g):  # Nuha
-    W = g == 'W'; sk = '#c98f66'; o = Orang(g, 2.45 if W else 2.95, 1.18 if W else 1.0, .70, (5, -6, 10) if W else (0, 0, 0), (-5, 7, -6) if W else (0, 6, 6), .35 if W else 0)
+    W = g == 'W'; sk = '#c0875b'; o = Orang(g, 2.45 if W else 2.95, 1.18 if W else 1.0, .70, (5, -6, 10) if W else (0, 0, 0), (-5, 7, -6) if W else (0, 6, 6), .35 if W else 0)
     if W: o.tgn((.85, -.25, .3), (.35, -.2, 1), 1); o.tgn((-.85, -.1, -.2), (-.6, -.3, .75), -1)
     else: o.tgn((.6, -.4, -.8), (.0, -.7, .85), 1); o.tgn((-.45, 0, -1), (-.05, -.25, -1), -1)
     def cl(p):
@@ -335,20 +333,6 @@ def w15(g):  # Hud
     def bc(p): n = p / np.linalg.norm(p, axis=1)[:, None]; m = (n @ V.T).max(1); return cat(warna(p, '#fbfaf5'), ss(.925, .932, m), '#1c1c24')
     bina(lambda p: np.linalg.norm(p, axis=1) - .50, (-.6,) * 3, (.6,) * 3, .013, bc, 'kilat', B); return o
 
-def w16(g):  # Laila
-    W = g == 'W'; sk = '#b97f58'; o = Orang(g, 4.0 if W else 5.2, 1.15 if W else .98, .90, (3, 3, -8) if W else (0, 0, 0), (0, -6, 6) if W else (2, -5, -5))
-    if W: o.tgn((.6, -.5, -.6), (-.25, -.8, .75), 1); o.tgn((-.9, -.2, .15), (-.3, -.3, 1), -1)
-    else: o.tgn((.55, -.35, -.95), (-.62, -.9, .32), 1); o.tgn((-.55, -.35, -.95), (.62, -.9, .32), -1)
-    pr = o.baju(.26, 1.25, .92, .82)
-    def cl(p):
-        ln = o.lengan_m(p); fr = (p[:, 1] < 0) & ~ln; z = p[:, 2]; x = np.abs(p[:, 0]); c = warna(p, '#4d7ea8'); c = cat(c, ln, '#f3e6cf'); c = cat(c, ~ln & (z > o.Sz * .74) & (x > .45), '#f3e6cf'); c = cat(c, ~ln & (np.abs(z - o.Sz * .56) < .06), '#2f587e'); return cat(c, ~ln & (np.abs(z - .46) < .022), '#f0c860')
-    pakaian(pr, o.arms, (.32, .31, .32), cl, folds=(.05, 8, .9), M=o.M, ubah=lambda p, d: d - .03 * ((np.abs(np.abs(p[:, 0]) - .5) < .22) & (np.abs(p[:, 2] - o.Sz * .42) < .24) & (p[:, 1] < 0))); kasut_dua(o, '#e9e2d2', .34, 1, '#8a6a4a')
-    kepala(dict(skin=sk, mouth='gigi', eye=1.18 if W else 1.02, brow='#2a1814', bw=.8, nose=.9, cheek=1.08, ears=False, lash=True, exs=.95, lip='#b9484c'), o.H); kerudung(o, '#a8344c', labuh=.40 if W else .6, bahu=1.05 if W else 1.12)
-    w = o.arms[0][2]; c = A(w[0] - .30, w[1] - .42, w[2] + .30) if W else A(0, w[1] - .28, w[2] + .22); B = o.M @ T(*c) @ R(0, 6)
-    bina(lambda p: np.minimum(np.minimum(box(p, (0, 0, 0), (.46, .16, .28), .06), box(p, (0, 0, .30), (.17, .13, .10), .04)), cyl(p, (.31, 0, .30), .07, .05, .02)), (-.6, -.3, -.4), (.6, .3, .5), .0135, lambda p: cat(warna(p, '#24242e'), np.abs(p[:, 2] + .02) < .13, '#8a5a3a'), 'kilat', B)
-    bina(lambda p: np.maximum(cyl(p[:, [0, 2, 1]], (0, 0, -.24), .22, .13, .03), -cyl(p[:, [0, 2, 1]], (0, 0, -.36), .16, .06, .02)), (-.3, -.5, -.3), (.3, 0, .3), .012, '#c9ccd4', 'logam', B); bina(lambda p: ell(p, (0, -.29, 0), (.16, .05, .16)), (-.25, -.4, -.25), (.25, -.2, .25), .011, '#1c3a6a', 'mata', B)
-    o.tapak(0, 'santai', sk, (.4, -.7, -.5), (-.8, -.6, .2)); o.tapak(1, 'buka' if W else 'santai', sk, (-.1, 1, -.1) if W else (-.4, -.7, -.5), None if W else (.8, -.6, .2)); return o
-
 def w17(g):  # Ustaz Harun
     W = g == 'W'; sk = '#bd8258'; o = Orang(g, 4.5 if W else 5.8, 1.18 if W else 1, 1.02, (0, 3, -6) if W else (0, 0, 0), (2, -5, 6) if W else (4, -4, 5))
     if W: o.tgn((.75, -.4, -.3), (.3, -.45, 1), 1); o.tgn((-.6, -.3, -.9), (.55, -1, .25), -1)
@@ -356,7 +340,7 @@ def w17(g):  # Ustaz Harun
     pr = o.baju(.22, 1.18, .92, .86)
     def cl(p): fr = (p[:, 1] < 0) & ~o.lengan_m(p); c = warna(p, '#eee6d4'); return cat(cat(c, fr & (np.abs(p[:, 0]) < .016) & (p[:, 2] > o.Sz * .62), '#a8987a'), o.hujung(p, .08), '#cdbb95')
     pakaian(pr, o.arms, (.35, .35, .38), cl, folds=(.045, 7, .5), M=o.M); o.butang([(0, o.Sz * q) for q in (.90, .83, .76, .69)], prof=pr, c='#8a7a5a'); kolar(o, '#f6f0e2'); selendang(o, '#2f7a4a', '#f0d890', pr); kasut_dua(o, '#5a3a28', .36)
-    K = kepala(dict(skin=sk, mouth='gigi', eye=1.16 if W else 1.0, brow='#1f1413', bw=1.1, nose=1.05), o.H); misai(K, o.H, '#231715', w=.32, tebal=.85, janggut=-.02); rambut_tepi(o, K, '#231715'); topi(o, 'putih')
+    K = kepala(dict(skin=sk, mouth='gigi', eye=1.16 if W else 1.0, brow='#1f1413', bw=1.1, nose=1.05), o.H); misai(K, o.H, '#231715', w=.32, tebal=.85, janggut=.02, sejemput=True); rambut_tepi(o, K, '#231715'); topi(o, 'putih')
     o.tapak(0, 'buka', sk, (.1, 1, 0)); w = o.arms[1][2]; buku(o.M @ T(w[0] + .32, w[1] - .30, w[2] + .30) @ R(1, 10) @ R(0, -10), .92, 1.2, .24, '#1f5a4a'); o.tapak(1, 'santai', sk, (-.2, -1, -.2), (.85, -.4, .2)); return o
 
 def w18(g):  # Cikgu Mariam
@@ -373,7 +357,7 @@ def w18(g):  # Cikgu Mariam
         x, z = p[:, 0], p[:, 2]; c = warna(p, '#2f6b4c'); c = cat(c, np.maximum(np.abs(x) - .44, np.abs(z) - .54) > 0, '#a8703a'); f = p[:, 1] < -.02; A1 = (np.abs(np.abs(x + .16) * 2.6 + z - .30) < .055) & (z > -.02) & (z < .32) | ((np.abs(z - .10) < .022) & (np.abs(x + .16) < .07)); b_ = (np.abs(np.hypot(x - .17, z - .08) - .085) < .024) | ((np.abs(x - .09) < .024) & (z > .0) & (z < .32)); return cat(c, f & (A1 | b_ | ((np.abs(z + .22) < .018) & (np.abs(x) < .30)) | ((np.abs(z + .36) < .018) & (np.abs(x) < .2))), '#ffffff')
     bina(lambda p: box(p, (0, 0, 0), (.52, .06, .62), .03), (-.6, -.12, -.7), (.6, .12, .7), .0115, pc, 'kain', m); o.tapak(1, 'santai', sk, (-.2, -1, -.2), (.85, -.4, .2)); return o
 
-SENARAI = [('01-pak-hikayat', w1), ('02-tok-wan', w2), ('03-tok-mat', w11), ('04-nek-som', w3), ('05-nek-yah', w12), ('06-ammar', w4), ('07-noh', w13), ('08-amira', w5), ('09-nuha', w14), ('10-amir', w6), ('11-hud', w15), ('12-laili', w7), ('13-laila', w16), ('14-cikgu-mariam', w18), ('15-ustaz-harun', w17), ('16-ustazah-nur', w10), ('17-tuan-durja', w8), ('18-puan-sirna', w9)]
+SENARAI = [('01-pak-hikayat', w1), ('02-tok-wan', w2), ('03-tok-mat', w11), ('04-nek-som', w3), ('05-nek-yah', w12), ('06-ammar', w4), ('07-noh', w13), ('08-amira', w5), ('09-nuha', w14), ('10-amir', w6), ('11-hud', w15), ('12-laili', w7), ('13-laila', lambda g: w7(g, True)), ('14-cikgu-mariam', w18), ('15-ustaz-harun', w17), ('16-ustazah-nur', w10), ('17-tuan-durja', w8), ('18-puan-sirna', w9)]
 NAMA, SEMUA = zip(*SENARAI)
 if __name__ == '__main__':
     g, ids, out = sys.argv[1:4]; uji = len(sys.argv) > 4; enjin.KASAR = 1.7 if uji else 1; os.makedirs(out, exist_ok=True)

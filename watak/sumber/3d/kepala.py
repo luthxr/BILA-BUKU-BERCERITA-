@@ -27,7 +27,7 @@ def kepala(o, M):
     xs = np.linspace(-.5, .5, 21); ysrf = np.array([muka_y(x, mz - .02) for x in xs])
     my = lambda x: np.interp(x, xs, ysrf)
     def moon(p, ex=0): x = p[:, 0]; up = p[:, 2] - (mz + cv * x * x); lo = mz + (cv + mh / mw ** 2) * x * x - mh - p[:, 2]; return np.maximum(np.maximum(up, lo * .55), (np.abs(x) - mw) * .7) - ex
-    if mouth == 'sinis': lp = [(x, mz + .03 * math.sin(x * 9) + .22 * x) for x in np.linspace(-.2, .26, 9)] if not g('licik') else [(x, mz - .05 + .9 * x * x + .16 * x) for x in np.linspace(-.2, .29, 11)]
+    if mouth == 'sinis': lp = [(x, mz + .03 * math.sin(x * 9) + .22 * x) for x in np.linspace(-.2, .26, 9)] if not g('licik') else [(x, mz - .07 + 1.15 * x * x + .15 * x) for x in np.linspace(-.2, .29, 11)]
     else: lp = [(x, mz - .06 + 1.0 * x * x) for x in np.linspace(-.24, .24, 11)]
     lpts = [(x, muka_y(x, z), z) for x, z in lp]; lrad = [.012] + [.022] * (len(lp) - 2) + [.012]
     def garis(p): return tube(p, lpts, lrad)
@@ -104,7 +104,7 @@ def cermin_mata(K, M, col='#3a2a22', r=.265, z=.06, ex=.325):
         return np.minimum(d, cap(q, (ex + r, y, z + .04), (.90, .0, .10), .022))
     bina(f, (-1, y - .1, z - .4), (1, .1, z + .4), .0125, col, 'kilat', M)
 
-def misai(K, M, col, w=.36, tebal=1, melentik=0, janggut=None, runcing=False):
+def misai(K, M, col, w=.36, tebal=1, melentik=0, janggut=None, runcing=False, sejemput=False):
     z = K['mz'] + .135; P = []
     for t in np.linspace(0, 1, 8): x = .03 + w * t; zz = z - .085 * t ** 1.5 + melentik * max(0, t - .5) ** 1.3 * .75 + .02 * math.sin(t * 3); P.append((x, K['y'](min(x, .5), min(zz, z + .03), .03) - .02, zz))
     rd = np.array([.052, .068, .07, .064, .053, .042, .03, .012]) * tebal
@@ -118,7 +118,7 @@ def misai(K, M, col, w=.36, tebal=1, melentik=0, janggut=None, runcing=False):
         def f(p):
             x = np.abs(p[:, 0]); th = np.arctan2(p[:, 0], -p[:, 1]); d = K['dasar'](p, False) - .06 - .05 * ss(-.3, -.9, p[:, 2]); d = smin(d, ell(p, (0, -.40, -.88 - pj * .4), (.44, .36, .3 + pj * .5)), .2)
             d = d + .013 * np.sin(th * 26 + p[:, 2] * 5)
-            top = -.40 + .50 * ss(.30, .78, x) ; d = smax(d, (p[:, 2] - top) * .8, .06); d = smax(d, p[:, 1] - .06 + .15 * ss(-.5, 0, p[:, 2]), .06)
+            top = -.40 + .50 * ss(.30, .78, x) if not sejemput else -.70 - .25 * x * x; d = smax(d, (p[:, 2] - top) * .8, .06); d = smax(d, x - .33 - .10 * (p[:, 2] + 1), .12) if sejemput else d; d = smax(d, p[:, 1] - .06 + .15 * ss(-.5, 0, p[:, 2]), .06)
             m = K["moon"](p, .03); return smax(d, -np.maximum(m, p[:, 1] + .2), .04)
         bina(f, (-1, -1.1, -1.7 - pj), (1, .35, .3), .0175, col, 'rambut', M)
 
