@@ -8,7 +8,7 @@ W = {
  2: ('A gentle eighty year old grandfather, slow, slightly hoarse soft voice', 85, 175, 'Saya Tok Wan. Umur dah tua, tapi hati masih muda. Ini keluarga saya.'),
  4: ('A sweet eighty year old grandmother, soft thin trembling loving voice, slow', 160, 270, 'Saya Nek Som, isteri Tok Wan. Kalau datang rumah nenek, mesti makan dulu, ya!'),
  16: ('A patient female school teacher, thirty years old, calm gentle clear voice', 175, 260, 'Saya Cikgu Nur, anak Tok Wan. Kalau awak tak faham, jangan malu nak tanya.'),
- 11: ('An energetic fifteen year old teenage boy, sporty, bright young male voice, fast', 125, 260, 'Hai! Saya Hud, adik Cikgu Nur. Petang nanti, jom main bola!'),
+ 11: ('A relaxed nineteen year old young man, male baritone voice, friendly, calm', 110, 210, 'Hai, saya Hud, adik Cikgu Nur. Petang nanti, jom main bola.'),
  5: ('A lively seventy year old woman, husky warm low elderly female voice, humorous', 140, 250, 'Saya Nek Yah. Masakan saya paling sedap dalam kampung ni, tau!'),
  15: ('A calm religious teacher, forty year old man, deep resonant soothing voice, slow', 85, 150, 'Assalamualaikum. Saya Ustaz Musa, anak Nek Yah. Jom kita mengaji sama-sama.'),
  10: ('A quiet shy sixteen year old teenage boy, soft low young male voice', 105, 220, 'Saya Harun, adik Ustaz Musa. Saya suka baca buku. Awak pun suka, kan?'),
@@ -20,12 +20,12 @@ W = {
  8: ('A sweet seven year old girl, high-pitched bright childish voice', 240, 430, 'Saya Amira. Saya suka dengar cerita. Awak nak dengar tak?'),
  21: ('A cool relaxed young father, thirty year old man, casual laid-back mid voice', 95, 185, 'Yo, apa khabar? Saya Bro Hafiz, abi Nuh dan Nuha. Relaks saja, bro!'),
  22: ('A soft-spoken airy young woman, thirty years old, tender breathy light voice', 185, 290, 'Hai, saya Sis Diana, umi Nuh dan Nuha. Saya suka tanam pokok bunga.'),
- 7: ('A curious six year old boy, squeaky high-pitched playful voice, excited', 240, 430, 'Saya Nuh! Saya nak jadi penyiasat. Siapa ambil biskut saya?'),
- 9: ('A tiny five year old girl, very high-pitched shy cute voice, slow', 260, 470, 'Saya Nuha. Saya suka bunga. Comel tak?'),
- 23: ('A mellow fifty-five year old man, slightly nasal relaxed voice, dry humour', 90, 175, 'Saya Pakcik Syah, ayah si kembar. Pagi-pagi, mesti baca surat khabar.'),
+ 7: ('A curious six year old boy, squeaky high-pitched playful voice, excited', 240, 430, 'Hai! Nama saya Nuh. Saya nak jadi penyiasat. Siapa ambil biskut saya?'),
+ 9: ('A tiny five year old girl, very high-pitched shy cute voice, slow', 260, 470, 'Nama saya Nuha. Saya suka bunga. Cantik, kan?'),
+ 23: ('A mellow fifty-five year old man, slightly nasal relaxed voice, dry humour', 90, 175, 'Saya Pakcik Syah, ayah si kembar. Setiap pagi, saya baca surat khabar.'),
  24: ('A loud chatty fifty year old auntie, lively talkative high energetic voice', 190, 330, 'Saya Makcik Mariam, mak si kembar! Awak dah makan ke belum?'),
  12: ('A calm thoughtful seventeen year old girl, soft gentle young female voice', 190, 290, 'Saya Laili. Saya suka melukis. Nanti saya lukis gambar awak.'),
- 13: ('A bubbly outgoing seventeen year old girl, bright excited fast young female voice', 200, 350, 'Saya Laila, kembar Laili! Jom ambil gambar. Satu, dua, tiga!'),
+ 13: ('A bubbly outgoing nineteen year old young woman, bright cheerful voice, medium pitch', 200, 350, 'Saya Laila. Saya kembar Laili. Jom ambil gambar. Satu, dua, tiga!'),
  17: ('ref:03', 90, 190, 'Saya Abu Durja. Saya ni orang baik. Betul, percayalah.'),
  18: ('A sly forty year old woman, low smooth sarcastic voice, slow and mysterious', 130, 240, 'Saya Ummu Sirna. Rahsia awak selamat dengan saya. Mungkin.'),
  99: ('ref:01', 90, 150, 'Itulah kami, keluarga Kampung Ilmu. Jumpa lagi dalam cerita akan datang!')}
@@ -35,7 +35,7 @@ if __name__ == '__main__':
     from faster_whisper import WhisperModel
     from resemblyzer import VoiceEncoder
     m = VoxCPM.from_pretrained(vox, load_denoiser=False, optimize=False); w = WhisperModel(wh, device='cpu', compute_type='int8', cpu_threads=4); tl = torch.load; torch.load = lambda *a, **k: tl(*a, **{**k, 'weights_only': False}); ve = VoiceEncoder('cpu', verbose=False); torch.load = tl; sr = m.tts_model.sample_rate; J = out + '/pilihan.json'; P = json.load(open(J)) if os.path.exists(J) else {}
-    nm = lambda s: re.sub(r'[^a-z ]', '', s.lower().replace('-', ' '))
+    nm = lambda s: re.sub(r'[^a-z ]', '', s.lower().replace('-', ' ').replace('1', 'satu').replace('2', 'dua').replace('3', 'tiga'))
     def nilai(a, tx, lo, hi, i):
         b = resample_poly(a, 1, sr // 16000).astype(np.float32); _, q = w.transcribe(b); L = dict(q.all_language_probs); s, _ = w.transcribe(b, language='ms'); t = ''.join(x.text for x in s); sm = difflib.SequenceMatcher(None, nm(tx).replace(' ', ''), nm(t).replace(' ', '')).ratio(); F = []
         for k in range(0, len(b) - 1024, 512):
