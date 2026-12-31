@@ -25,7 +25,7 @@ W = {
  23: ('A mellow fifty-five year old man, slightly nasal relaxed voice, dry humour', 90, 175, 'Saya Pakcik Syah, ayah si kembar. Setiap pagi, saya baca surat khabar.'),
  24: ('A loud chatty fifty year old auntie, lively talkative high energetic voice', 190, 330, 'Saya Makcik Mariam, mak si kembar! Awak dah makan ke belum?'),
  12: ('A calm thoughtful seventeen year old girl, soft gentle young female voice', 190, 290, 'Saya Laili. Saya suka melukis. Nanti saya lukis gambar awak.'),
- 13: ('A bubbly outgoing nineteen year old young woman, bright cheerful voice, medium pitch', 200, 350, 'Saya Laila. Saya kembar Laili. Jom ambil gambar. Satu, dua, tiga!'),
+ 13: ('A cheerful friendly young woman, clear articulate smiling voice, medium pitch, steady pace', 200, 350, 'Hai, nama saya Laila, kembar Laili. Jom ambil gambar. Satu, dua, tiga!'),
  17: ('ref:03', 90, 190, 'Saya Abu Durja. Saya ni orang baik. Betul, percayalah.'),
  18: ('A sly forty year old woman, low smooth sarcastic voice, slow and mysterious', 130, 240, 'Saya Ummu Sirna. Rahsia awak selamat dengan saya. Mungkin.'),
  99: ('ref:01', 90, 150, 'Itulah kami, keluarga Kampung Ilmu. Jumpa lagi dalam cerita akan datang!')}

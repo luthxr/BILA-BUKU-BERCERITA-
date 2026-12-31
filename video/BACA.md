@@ -8,3 +8,7 @@ Cara jana semula (dari `sumber/`):
 4. `python bunyi.py bunyi.wav`, kemudian cantum bingkai dan bunyi dengan ffmpeg (25 bingkai sesaat).
 
 `babak.js` jalan cerita dan gerakan, `rig.js` badan watak. Suara direka dengan VoxCPM2 (Apache-2.0); muzik disintesis sendiri.
+
+# Video 00: perkenalan 24 watak
+`bila-buku-bercerita-00-perkenalan-watak.mp4`, 2 minit 27 saat. Suara setiap watak ada dalam `aset/kenal` (nombor fail = nombor watak, 99 = penutup).
+Dari `sumber/`: `suara_kenal.py` (suara), `BABAK=perkenalan node jana.js <folder> bahagian 0 1` (bingkai), `node perkenalan.js json masa.json` dan `python bunyi_kenal.py masa.json bunyi.wav` (bunyi).
