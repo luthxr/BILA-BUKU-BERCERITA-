@@ -10,5 +10,6 @@ Cara jana semula (dari `sumber/`):
 `babak.js` jalan cerita dan gerakan, `rig.js` badan watak. Suara direka dengan VoxCPM2 (Apache-2.0); muzik disintesis sendiri.
 
 # Video 00: perkenalan 24 watak
-`bila-buku-bercerita-00-perkenalan-watak.mp4`, 2 minit 27 saat. Suara setiap watak ada dalam `aset/kenal` (nombor fail = nombor watak, 99 = penutup).
+`bila-buku-bercerita-00-perkenalan-watak.mp4`, 2 minit 33 saat. Suara setiap watak ada dalam `aset/kenal` (nombor fail = nombor watak, 99 = penutup).
 Dari `sumber/`: `suara_kenal.py` (suara), `BABAK=perkenalan node jana.js <folder> bahagian 0 1` (bingkai), `node perkenalan.js json masa.json` dan `python bunyi_kenal.py masa.json bunyi.wav` (bunyi).
+Suara Nek Som, Nek Yah, Sis Diana dan Makcik Mariam: `suara_tukar.py`, dengan rujukan loghat daripada set data FLEURS `ms_my` (Google, CC-BY 4.0) yang diubah nada dan bentuk suaranya. Gema dibuang dengan `buang_gema.py`. Jika video diterbitkan, beri kredit: "Rujukan loghat: FLEURS (Google), CC-BY 4.0".

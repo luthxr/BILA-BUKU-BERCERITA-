@@ -42,7 +42,7 @@ def ambil(k, H=H): a, sr = sf.read(f'{H}/{k}.wav'); a = resample_poly(a, SR, sr)
 def adun(keluar):
     ir = R.randn(int(1.1 * SR), 2) * np.exp(-np.arange(int(1.1 * SR)) / SR * 5.5)[:, None]; ir /= np.sqrt((ir ** 2).sum(0)); rv = lambda x, w: x + w * np.stack([fftconvolve(x[:, c], ir[:, c])[:len(x)] for c in (0, 1)], 1)
     e = np.abs(vo).max(1); e = sosfilt(butter(1, 5, 'low', fs=SR, output='sos'), e); dk = 1 - .62 * np.clip(e / .05, 0, 1)
-    m = rv(mz, .25) * dk[:, None] * .72 + rv(fx, .15) * .9 + rv(vo, .06) * 1.15; m = m[:N]; m[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR))[:, None]; m = np.tanh(m / np.abs(m).max() * 1.5) / np.tanh(1.5) * .9; sf.write(keluar, m, SR); print('OK', np.sqrt((m ** 2).mean()))
+    m = rv(mz, .25) * dk[:, None] * .72 + rv(fx, .15) * .9 + vo * 1.15; m = m[:N]; m[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR))[:, None]; m = np.tanh(m / np.abs(m).max() * 1.5) / np.tanh(1.5) * .9; sf.write(keluar, m, SR); print('OK', np.sqrt((m ** 2).mean()))
 if __name__ == '__main__':
     import subprocess, json
     lagu(0, 3.05, 118, (C, G_), [(60, .5), (64, .5), (67, .5), (72, 1), (71, .5), (72, .5), (76, 1.5)], 'ramai', 1.15)
