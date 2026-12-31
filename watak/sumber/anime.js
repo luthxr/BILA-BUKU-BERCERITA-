@@ -5,7 +5,8 @@ const clip = (d, s) => { const id = 'a' + (++n); return `<clipPath id="${id}"><p
 // garis dakwat dengan hujung menirus
 function tirus(pts, w, c = INK) { const [a, b, d] = pts, l = [], r = []; for (let i = 0; i <= 16; i++) { const t = i / 16, u = 1 - t, x = u * u * a[0] + 2 * u * t * b[0] + t * t * d[0], y = u * u * a[1] + 2 * u * t * b[1] + t * t * d[1]; let dx = 2 * u * (b[0] - a[0]) + 2 * t * (d[0] - b[0]), dy = 2 * u * (b[1] - a[1]) + 2 * t * (d[1] - b[1]); const m = Math.hypot(dx, dy) || 1, k = w * Math.sin(Math.PI * Math.min(1, t * .92 + .06)) / 2; l.push([x - dy / m * k, y + dx / m * k]); r.unshift([x + dy / m * k, y - dx / m * k]); } return `<path d="M${[...l, ...r].map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')}Z" fill="${c}"/>`; }
 
-function potret(w, g) {
+// a (pilihan, untuk video): { m: buka mulut 0-1, kelip, sedih, pandang, toleh } - lukis kepala sahaja
+function potret(w, g, a) {
   const N = g === 'N', lw = N ? 4.2 : 8, thin = N ? 2.8 : 4.5, sk = w.skin, sd = N ? mix(sk, '#6a4a78', .36) : mix(sk, '#8a3f2a', .38), P = (d, c, k = lw) => `<path d="${d}" fill="${c}" stroke="${INK}" stroke-width="${k}" stroke-linejoin="round"/>`;
   const X = (d, c, s = '', k = lw) => F(d, c) + clip(d, s) + L(d, INK, k); // isi + bayang + garis
   const bay = (d, c, dx, dy) => X(d, dark(c, N ? .3 : .26), `<path d="${d}" fill="${c}" transform="translate(${dx} ${dy})"/>`);
@@ -15,11 +16,11 @@ function potret(w, g) {
   // ---- badan
   const nk = w.fem || kid ? 34 : 46, sy = ch + (kid ? 34 : 46), sw = (kid ? 168 : w.fem ? 178 : 232);
   const badan = `M${-nk - 14} ${sy - 12}C${-sw * .6} ${sy + 8} ${-sw} ${sy + 26} ${-sw - 14} ${sy + 110}L${-sw - 26} 420L${sw + 26} 420L${sw + 14} ${sy + 110}C${sw} ${sy + 26} ${sw * .6} ${sy + 8} ${nk + 14} ${sy - 12}Z`;
-  o += w.belakang ? w.belakang({ P, X, bay, sy, sw, N, lw, thin }) : '';
+  if (!a) o += w.belakang ? w.belakang({ P, X, bay, sy, sw, N, lw, thin }) : '';
   const leher = `M${-nk} ${ch * .5}L${-nk} ${sy + 6}Q0 ${sy + 60} ${nk} ${sy + 6}L${nk} ${ch * .5}Z`;
-  if (!w.tudung) o += X(leher, sk, F(`M${-nk - 5} ${ch * .5}H${nk + 5}V${ch + 26}Q10 ${ch + 44} ${-nk - 5} ${ch + 12}Z`, sd));
-  o += bay(badan, w.baju, N ? -20 : -26, N ? -4 : -10) + w.pakaian({ P, X, bay, sy, sw, nk, N, lw, thin, ch, clip: s => clip(badan, s) });
-  if (!w.tudung && w.kolar) o += w.kolar({ P, X, bay, sy, sw, nk, N, lw, thin, ch });
+  if (!w.tudung && !a) o += X(leher, sk, F(`M${-nk - 5} ${ch * .5}H${nk + 5}V${ch + 26}Q10 ${ch + 44} ${-nk - 5} ${ch + 12}Z`, sd));
+  if (!a) o += bay(badan, w.baju, N ? -20 : -26, N ? -4 : -10) + w.pakaian({ P, X, bay, sy, sw, nk, N, lw, thin, ch, clip: s => clip(badan, s) });
+  if (!w.tudung && w.kolar && !a) o += w.kolar({ P, X, bay, sy, sw, nk, N, lw, thin, ch });
   if (w.tudung) { // tudung: belakang kepala
     const c = w.tudung, B = w.labuh || .52, Q = v => ch + 36 + (v - 36) * B, tw = W + (N ? 34 : 40), d = `M0 ${top - 44}C${tw * .92} ${top - 44} ${tw * 1.12} -60 ${tw} 24C${tw * .98} ${ch * .7} ${tw * .95} ${ch * .9} ${tw * 1.12} ${ch + 36}C${tw * 1.5} ${Q(70)} ${tw * 1.55} ${Q(130)} ${tw * 1.2} ${Q(168)}Q0 ${Q(226)} ${-tw * 1.2} ${Q(168)}C${-tw * 1.55} ${Q(130)} ${-tw * 1.5} ${Q(70)} ${-tw * 1.12} ${ch + 36}C${-tw * .95} ${ch * .9} ${-tw * .98} ${ch * .7} ${-tw} 24C${-tw * 1.12} -60 ${-tw * .92} ${top - 44} 0 ${top - 44}Z`;
     o += bay(d, c, -22, -6) + clip(d, F(`M${tw * .5} ${top - 60}Q${tw * .86} -40 ${tw * .74} 90L${tw * 1.4} 80L${tw * 1.3} ${top - 60}Z`, dark(c, .3), .55) + (w.renda ? L(`M${-tw * 1.34} ${Q(146)}Q0 ${Q(212)} ${tw * 1.34} ${Q(146)}`, w.renda, 9) : ''));
@@ -32,12 +33,14 @@ function potret(w, g) {
   let bs = F(`M${W * .60} -140Q${W * .92} -20 ${W * .74} ${jy * .6}Q${W * .5} ${ch * .86} -6 ${ch + 12}L${W * 1.2} ${ch + 12}V-140Z`, sd);
   bs += w.tudung ? L(`M${-W} 10C${-W} ${top * 1.0} ${W} ${top * 1.0} ${W} 10`, sd, 34) : (w.topi ? F(`M${-W - 5} -150H${W + 5}V-44Q0 -66 ${-W - 5} -44Z`, sd) : F(`M${-W - 5} -150H${W + 5}V-50L${W * .7} -42L${W * .4} -58L${W * .1} -40L${-W * .25} -58L${-W * .55} -42L${-W - 5} -60Z`, sd));
   o += X(muka, sk, bs);
+  const tl = a ? (a.toleh || 0) * 15 : 0; if (a) o += `<g transform="translate(${tl} 0)">`;
   if (!evil) for (const s of [-1, 1]) { const x = s * W * .62; o += E(x, 42, 17, 8, '#e0523f', N ? .2 : .26); if (kid || !N) o += L(`M${x - 9} 46l5 -9M${x} 46l5 -9M${x + 9} 46l5 -9`, '#b2402f', 2.6, .65); }
   // ---- mata
   const ey = N ? 8 : 4, ex = W * (N ? .47 : .46), old = w.old;
   for (const s of [-1, 1]) {
     const x = s * ex, bc = w.brow || INK;
-    if (w.pejam) { o += tirus([[x - 24, ey + 8], [x, ey - 20], [x + 24, ey + 8]], lw * 1.25) + tirus([[x - 14, ey + 18], [x, ey + 10], [x + 14, ey + 18]], thin); }
+    if (a && a.kelip && !w.pejam) { o += tirus([[x - 25, ey - 1], [x, ey + 17], [x + 25, ey - 1]], lw * 1.15); }
+    else if (w.pejam) { o += tirus([[x - 24, ey + 8], [x, ey - 20], [x + 24, ey + 8]], lw * 1.25) + tirus([[x - 14, ey + 18], [x, ey + 10], [x + 14, ey + 18]], thin); }
     else if (N) {
       const h = (kid ? 25 : w.fem ? 21 : evil ? 12 : old ? 13 : 16.5), a = 25, inY = w.licik ? 4 : evil ? 8 : 3, ouY = w.licik ? -3 : evil ? -11 : -3, gx = w.licik ? 7 : 0;
       const d = `M${x - s * a} ${ey + inY}Q${x - s * 8} ${ey - h * 1.25} ${x + s * 11} ${ey - h * .95}Q${x + s * a * .95} ${ey - h * .7} ${x + s * a} ${ey + ouY}Q${x + s * a * .72} ${ey + h * .85} ${x + s * 2} ${ey + h * .9}Q${x - s * a * .7} ${ey + h * .75} ${x - s * a} ${ey + inY}Z`, ir = kid ? 15 : w.fem ? 13 : evil ? 8.5 : 11;
@@ -46,7 +49,7 @@ function potret(w, g) {
       if (w.fem) o += tirus([[x + s * 19, ey - h * .72], [x + s * 28, ey - h * .8], [x + s * 36, ey - h * .95 - 4]], 6) + tirus([[x + s * 22, ey - h * .3], [x + s * 31, ey - h * .3], [x + s * 37, ey - h * .4]], 5);
       if (old || evil) o += tirus([[x - s * 16, ey + h + 8], [x, ey + h + 15], [x + s * 18, ey + h + 5]], 3);
     } else {
-      const rx = kid ? 26 : w.fem ? 23 : 21, ry = kid ? 29 : w.fem ? 27 : evil ? 15 : old ? 17 : 21, ey0 = 0, d = w.licik ? `M${x - 24} ${ey - 5}L${x + 24} ${ey - 5}Q${x + 22} ${ey + 16} ${x} ${ey + 16}Q${x - 22} ${ey + 16} ${x - 24} ${ey - 5}Z` : evil ? `M${x - s * rx * 1.05} ${ey + 8}L${x + s * rx * 1.2} ${ey - 16}Q${x + s * rx * 1.25} ${ey + 14} ${x} ${ey + 15}Q${x - s * rx} ${ey + 16} ${x - s * rx * 1.05} ${ey + 8}Z` : EP(x, ey, rx, ry), ir = kid ? 13 : w.licik ? 8 : w.fem ? 12.5 : evil ? 5.5 : 8.5, ix = w.licik ? x + 9 : x - s * 3;
+      const rx = kid ? 26 : w.fem ? 23 : 21, ry = kid ? 29 : w.fem ? 27 : evil ? 15 : old ? 17 : 21, ey0 = 0, d = w.licik ? `M${x - 24} ${ey - 5}L${x + 24} ${ey - 5}Q${x + 22} ${ey + 16} ${x} ${ey + 16}Q${x - 22} ${ey + 16} ${x - 24} ${ey - 5}Z` : evil ? `M${x - s * rx * 1.05} ${ey + 8}L${x + s * rx * 1.2} ${ey - 16}Q${x + s * rx * 1.25} ${ey + 14} ${x} ${ey + 15}Q${x - s * rx} ${ey + 16} ${x - s * rx * 1.05} ${ey + 8}Z` : EP(x, ey, rx, ry), ir = kid ? 13 : w.licik ? 8 : w.fem ? 12.5 : evil ? 5.5 : 8.5, ix = (w.licik ? x + 9 : x - s * 3) + (a ? (a.pandang || 0) * 8 : 0);
       o += F(d, '#fff') + clip(d, E(ix, ey + 1, ir, ir * 1.12, INK) + (ir > 7 ? E(ix, ey + 1, ir - 2.6, ir * 1.12 - 2.6, w.iris) + E(ix, ey + 1, ir * .5, ir * .56, INK) : '') + E(ix - ir * .4, ey - ir * .42, ir * .36, ir * .4, '#fff') + F(`M${x - 40} ${ey - 40}h80v${40 - ry * .62}h-80Z`, '#c9b9c4', .9)) + L(d, INK, 3.4) + (w.licik ? L(`M${x - 27} ${ey - 5}H${x + 27}`, INK, 8) : evil ? L(`M${x - s * rx * 1.1} ${ey + 9}L${x + s * rx * 1.28} ${ey - 18}`, INK, 8.5) : tirus([[x - rx - 3, ey - ry * .42], [x, ey - ry * 1.72], [x + rx + 3, ey - ry * .42]], w.fem ? 13 : 10.5));
       if (w.fem) for (const [a, b] of [[.98, -.42], [.72, -.80]]) o += tirus([[x + s * rx * a, ey + ry * b], [x + s * rx * (a + .3), ey + ry * b - 3], [x + s * rx * (a + .55), ey + ry * b - 13]], 6.5);
       if (old) o += L(`M${x + s * (rx + 6)} ${ey - 2}l${s * 13} -7M${x + s * (rx + 6)} ${ey + 7}l${s * 14} 2`, INK, 3.6);
@@ -54,6 +57,8 @@ function potret(w, g) {
     }
     // kening
     const by = ey - (N ? (kid ? 44 : 36) : (kid ? 50 : 42)) - (old ? 2 : 0), bt = (N ? 11 : 15) * (w.fem ? .62 : 1) * (old ? 1.4 : 1), br = w.licik ? (s < 0 ? [[x - 26, by + 14], [x, by + 8], [x + 26, by + 18]] : [[x - 28, by + 6], [x + 2, by - 24], [x + 32, by - 4]]) : evil ? [[x - s * 27, by + 25], [x + s * 4, by + 4], [x + s * 36, by - 8]] : !w.fem && !kid && !old ? [[x - s * 25, by + 9], [x + s * 6, by - 9], [x + s * 32, by + 1]] : [[x - s * 22, by + 3], [x + s * 4, by - 13], [x + s * 27, by + 5]];
+    if (a && a.sedih) { const k = a.sedih, i = s < 0 ? 2 : 0, u = 2 - i; br[i] = [br[i][0], br[i][1] - 13 * k]; br[u] = [br[u][0], br[u][1] + 9 * k]; br[1] = [br[1][0], br[1][1] + 4 * k]; }
+    if (a && a.kejut) br.forEach(p => { p[1] -= 11 * a.kejut; });
     if (old) o += tirus(br, bt + 6); o += tirus(br, bt, bc);
   }
   // ---- hidung
@@ -63,7 +68,12 @@ function potret(w, g) {
   // ---- mulut
   const my = ch * (N ? .68 : .60) + (w.misai ? 6 : 0);
   let mulut;
-  if (w.licik) mulut = (w.lip ? F(`M-22 ${my + 7}Q-4 ${my - 2} 4 ${my + 2}Q16 ${my - 4} 36 ${my - 10}Q16 ${my + 23} -22 ${my + 7}Z`, w.lip) : '') + tirus([[-28, my + 6], [10, my + 14], [40, my - 13]], N ? 6 : 8.5) + tirus([[34, my - 19], [46, my - 13], [41, my + 1]], N ? 4 : 5.5);
+  const mv = a && a.m !== undefined ? a.m : -1;
+  if (mv >= 0 && mv < .1 && !w.licik) { const k = a.sedih ? -1 : 1, l = a.sedih ? 10 : 0; mulut = tirus([[-25, my + l - 1 * k], [1, my + l + 17 * k], [27, my + l - 2 * k]], 8) + (w.lip ? tirus([[-11, my + l + 14 * k], [2, my + l + 20 * k], [14, my + l + 13 * k]], 4, w.lip) : ''); }
+  else if (mv >= .1) { // mulut bercakap
+    const u = Math.min(1, mv), m = (w.licik ? 25 : kid ? 40 : w.fem ? 33 : 40) * (1.05 - .3 * u + (a.sedih ? -.2 : 0)), h = 13 + 33 * u, t = my - 4 + (a.sedih ? 6 : 0), c = a.sedih ? -8 : 7, tk = w.licik ? 9 : 0, d = `M${-m} ${t + tk * .4}Q0 ${t + c} ${m} ${t - tk}Q${m * .92} ${t + h * .8} ${m * .36} ${t + h * .97}Q0 ${t + h * 1.06} ${-m * .36} ${t + h * .97}Q${-m * .92} ${t + h * .8} ${-m} ${t + tk * .4}Z`;
+    mulut = F(d, '#6d1420') + clip(d, F(`M${-m - 5} ${t - 20}H${m + 5}V${t + 4 + h * .16}Q0 ${t + 9 + h * .2} ${-m - 5} ${t + 4 + h * .16}Z`, '#fffdf6') + E(2, t + h * 1.02, m * .56, h * .34, '#e2696a')) + L(d, w.lip || INK, w.lip ? 7 : 6.5); }
+  else   if (w.licik) mulut = (w.lip ? F(`M-22 ${my + 7}Q-4 ${my - 2} 4 ${my + 2}Q16 ${my - 4} 36 ${my - 10}Q16 ${my + 23} -22 ${my + 7}Z`, w.lip) : '') + tirus([[-28, my + 6], [10, my + 14], [40, my - 13]], N ? 6 : 8.5) + tirus([[34, my - 19], [46, my - 13], [41, my + 1]], N ? 4 : 5.5);
   else if (evil) { const m = N ? 24 : 42, d = N ? null : `M${-m} ${my + 4}Q0 ${my + 14} ${m + 6} ${my - 20}Q${m} ${my + 22} 4 ${my + 26}Q${-m * .7} ${my + 24} ${-m} ${my + 4}Z`; mulut = N ? tirus([[-m, my + 6], [6, my + 12], [m + 10, my - 9]], 5.5) + tirus([[m + 6, my - 13], [m + 14, my - 9], [m + 11, my]], 4) + (w.lip ? F(`M${-m + 6} ${my + 6}Q-4 ${my - 3} 4 ${my + 2}Q14 ${my - 5} ${m + 6} ${my - 8}Q12 ${my + 21} ${-m + 6} ${my + 6}Z`, w.lip) + tirus([[-m, my + 6], [6, my + 11], [m + 10, my - 9]], 4) : '') : F(d, '#fffdf4') + clip(d, L([-30, -18, -6, 6, 18, 30, 42].map(x => `M${x} ${my - 30}V${my + 40}`).join('') + `M-60 ${my + 17}Q0 ${my + 24} 60 ${my - 2}`, INK, 3)) + L(d, w.lip || INK, w.lip ? 8 : 6.5) + tirus([[m + 1, my - 28], [m + 12, my - 20], [m + 9, my - 6]], 5); }
   else if (w.senyum && N || w.senyum && w.fem) mulut = tirus([[-24, my - 2], [2, my + 15], [27, my - 4]], N ? 5 : 7.5) + (w.lip ? tirus([[-11, my + 14], [2, my + 20], [14, my + 13]], 4, w.lip) : tirus([[-8, my + 16], [2, my + 19], [11, my + 15]], 2.6));
   else { const m = N ? (kid ? 27 : 24) : (w.senyum ? 46 : kid ? 47 : w.fem ? 38 : 50), h = N ? 27 : w.senyum ? 26 : kid ? 46 : 40, d = `M${-m} ${my - 9}Q0 ${my + (N ? 1 : 5)} ${m} ${my - 9}Q${m * .86} ${my + h * .72} ${m * .3} ${my + h * .86}Q0 ${my + h} ${-m * .3} ${my + h * .86}Q${-m * .86} ${my + h * .72} ${-m} ${my - 9}Z`; const gigi = w.senyum && !N; mulut = F(d, gigi ? '#fffdf4' : '#6d1420') + clip(d, gigi ? L([-36, -24, -12, 0, 12, 24, 36].map(x => `M${x} ${my - 20}V${my + 50}`).join('') + `M-60 ${my + 5}Q0 ${my + 14} 60 ${my + 5}`, INK, 2.8) : F(`M${-m - 5} ${my - 20}H${m + 5}V${my - 6 + h * .24}Q0 ${my + 6 + h * .28} ${-m - 5} ${my - 6 + h * .24}Z`, '#fffdf6') + E(2, my + h * .92, m * .52, h * .34, '#e2696a')) + L(d, w.lip && !N ? w.lip : INK, N ? 3.6 : w.lip ? 7 : 6.5) + (N ? '' : tirus([[-m - 4, my - 18], [-m - 11, my - 8], [-m + 2, my - 4]], 5) + tirus([[m + 4, my - 18], [m + 11, my - 8], [m - 2, my - 4]], 5)); }
@@ -79,13 +89,14 @@ function potret(w, g) {
   if (w.misai === 'nipis') { const y = my - (N ? 13 : 17), k = N ? .85 : 1; for (const s of [-1, 1]) o += tirus([[s * 3, y - 1], [s * 22 * k, y - 11], [s * 42 * k, y + 6]], N ? 10 : 13, hc); if (w.dagu) o += X(`M-15 ${ch - 16}Q0 ${ch - 24} 15 ${ch - 16}Q14 ${ch + 8} 0 ${ch + 26}Q-14 ${ch + 8} -15 ${ch - 16}Z`, hc, '', thin); }
   if (w.misai === 'lebat') { const y = my - 10, k = N ? .86 : 1, d = `M0 ${y - 15}Q${-30 * k} ${y - 26} ${-54 * k} ${y - 2}Q${-62 * k} ${y + 8} ${-74 * k} ${y + 8}Q${-46 * k} ${y + 22} 0 ${y - 1}Q${46 * k} ${y + 22} ${74 * k} ${y + 8}Q${62 * k} ${y + 8} ${54 * k} ${y - 2}Q${30 * k} ${y - 26} 0 ${y - 15}Z`; o += X(d, hc, F(`M10 ${y - 30}H90V${y + 30}H30Z`, hs, .5), lw * .75); }
   if (w.misai === 'lentik') { const y = my - 16, d = `M0 ${y - 7}Q-26 ${y - 18} -48 ${y - 2}Q-72 ${y + 14} -86 ${y - 8}Q-92 ${y - 24} -78 ${y - 28}Q-94 ${y + 32} -48 ${y + 14}Q-20 ${y + 5} 0 ${y + 5}Q20 ${y + 5} 48 ${y + 14}Q94 ${y + 32} 78 ${y - 28}Q92 ${y - 24} 86 ${y - 8}Q72 ${y + 14} 48 ${y - 2}Q26 ${y - 18} 0 ${y - 7}Z`; o += P(d, hc, 3) + P(`M-13 ${ch - 18}Q0 ${ch - 24} 13 ${ch - 18}Q12 ${ch + 14} 2 ${ch + 46}Q-10 ${ch + 14} -13 ${ch - 18}Z`, hc, 3); }
+  if (a) o += '</g>';
   // ---- tepi bukaan tudung
   if (w.tudung) { const c = w.tudung, a = W + 5, d = `M${-a} 26C${-a - 6} ${top * 1.12} ${a + 6} ${top * 1.12} ${a} 26C${a} ${ch * .74} ${a * .5} ${ch + 10} 0 ${ch + 12}C${-a * .5} ${ch + 10} ${-a} ${ch * .74} ${-a} 26Z`, d2 = `M-300 -300H300V300H-300Z ` + d;
     const id = 'a' + (++n), band = `M${-a - 22} 30C${-a - 28} ${top * 1.32} ${a + 28} ${top * 1.32} ${a + 22} 30C${a + 20} ${ch * .84} ${a * .62} ${ch + 40} 0 ${ch + 42}C${-a * .62} ${ch + 40} ${-a - 20} ${ch * .84} ${-a - 22} 30Z`;
     o += `<path d="${band} ${d}" fill="${c}" fill-rule="evenodd"/>` + clip(band, `<path d="M0 ${top * 1.5}H260V260H0Q${a * 1.4} ${ch * .6} ${a * 1.02} -40Z ${''}" fill="${dark(c, .3)}" opacity="0"/>`) + L(d, INK, lw) + (w.anak ? L(`M${-a * .86} -46C${-a * .7} ${top * .92} ${a * .7} ${top * .92} ${a * .86} -46`, INK, 20) + L(`M${-a * .86} -46C${-a * .7} ${top * .92} ${a * .7} ${top * .92} ${a * .86} -46`, w.anak, 20 - lw) : '') + tirus([[-a * .95, ch * .6], [-a * .3, ch + 48], [a * .9, ch * .78]], lw * 1.05) + tirus([[-a * .5, ch + 8], [a * .1, ch + 26], [a * .5, ch + 4]], thin); }
   if (w.kepala) o += w.kepala({ P, X, bay, W, top, ch, N, lw, thin });
-  if (w.cermin) { const r = N ? 30 : 34; o += [-1, 1].map(s => E(s * ex, ey + 2, r, r * .9, '#fff', .16) + L(EP(s * ex, ey + 2, r, r * .9), INK, N ? 6 : 9) + L(EP(s * ex, ey + 2, r, r * .9), w.cermin, N ? 3 : 4.5) + L(`M${s * ex - 16} ${ey + 8}L${s * ex - 4} ${ey - 14}`, '#fff', 4, .75)).join('') + L(`M${-ex + r} ${ey - 2}Q0 ${ey - 12} ${ex - r} ${ey - 2}`, INK, N ? 5 : 7); }
-  if (w.depan) o += w.depan({ P, X, bay, sy, sw, N, lw, thin, ch });
+  if (w.cermin) { const r = N ? 30 : 34; if (a) o += `<g transform="translate(${tl} 0)">`; o += [-1, 1].map(s => E(s * ex, ey + 2, r, r * .9, '#fff', .16) + L(EP(s * ex, ey + 2, r, r * .9), INK, N ? 6 : 9) + L(EP(s * ex, ey + 2, r, r * .9), w.cermin, N ? 3 : 4.5) + L(`M${s * ex - 16} ${ey + 8}L${s * ex - 4} ${ey - 14}`, '#fff', 4, .75)).join('') + L(`M${-ex + r} ${ey - 2}Q0 ${ey - 12} ${ex - r} ${ey - 2}`, INK, N ? 5 : 7); if (a) o += '</g>'; }
+  if (w.depan && !(a && w.depanBadan)) o += w.depan({ P, X, bay, sy, sw, N, lw, thin, ch });
   return o;
 }
 // rambut: helaian runcing. pts: [x,y] silih berganti hujung/lekuk
@@ -93,13 +104,13 @@ const helai = p => { let d = `M${p[0]}`; for (let i = 1; i < p.length; i++) { co
 const kilau = (d, c) => clip(d, L('M-86 -112Q-20 -158 60 -132', light(c, .3), 9, .75));
 const bungaan = (sy, c, c2) => { let s = ''; for (let y = sy + 20, r = 0; y < 430; y += 52, r++) for (let x = -280 + (r % 2) * 34; x < 290; x += 68) s += [0, 72, 144, 216, 288].map(a => `<ellipse cx="${x}" cy="${y - 11}" rx="6.5" ry="10" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`).join('') + E(x, y, 5, 5, c2); return s; };
 // corak kain: setiap watak satu corak sahaja
-const pola = (q, jenis, c, c2) => { let s = ''; const y0 = q.sy - 20;
-  if (jenis === 'daun') for (let y = y0, r = 0; y < 440; y += 40, r++) for (let x = -290 + (r % 2) * 27; x < 290; x += 54) s += `<g transform="translate(${x} ${y}) rotate(${r % 2 ? 40 : -40})"><path d="M0 -17Q11 0 0 17Q-11 0 0 -17Z" fill="${c}"/><path d="M0 -17V20" stroke="${c2}" stroke-width="2.4"/></g>`;
-  if (jenis === 'kotak') { for (let x = -290; x < 290; x += 52) s += F(`M${x} ${y0}h26V440h-26Z`, c, .55); for (let y = y0; y < 440; y += 52) s += F(`M-300 ${y}H300v26H-300Z`, c, .55); }
-  if (jenis === 'cevron') for (let y = y0, r = 0; y < 460; y += 30, r++) { let d = `M-300 ${y}`; for (let x = -300, k = 0; x < 300; x += 25, k++) d += `L${x + 25} ${y + (k % 2 ? 0 : 22)}`; s += L(d, r % 2 ? c2 : c, r % 2 ? 4 : 11); }
-  if (jenis === 'wajik') for (let y = y0, r = 0; y < 440; y += 46, r++) for (let x = -290; x < 290; x += 46) s += L(`M${x} ${y - 18}L${x + 18} ${y}L${x} ${y + 18}L${x - 18} ${y}Z`, c, 4) + F(`M${x} ${y - 7}L${x + 7} ${y}L${x} ${y + 7}L${x - 7} ${y}Z`, c2);
-  if (jenis === 'argail') { for (let y = y0; y < 460; y += 92) for (let x = -300; x < 310; x += 60) s += F(`M${x} ${y - 46}L${x + 30} ${y}L${x} ${y + 46}L${x - 30} ${y}Z`, c); for (let k = -20; k < 24; k++) s += L(`M${k * 60 - 30} ${y0}l200 307M${k * 60 - 30} ${y0}l-200 307`, c2, 2.6); }
-  if (jenis === 'ombak') for (let y = y0, r = 0; y < 460; y += 27, r++) { let d = `M-300 ${y}`; for (let x = -300; x < 300; x += 60) d += `q15 -18 30 0t30 0`; s += L(d, r % 2 ? c2 : c, r % 2 ? 4 : 11); }
+const pola = (q, jenis, c, c2) => { let s = ''; const y0 = q.sy - 20, Y = q.yb || 440;
+  if (jenis === 'daun') for (let y = y0, r = 0; y < Y; y += 40, r++) for (let x = -290 + (r % 2) * 27; x < 290; x += 54) s += `<g transform="translate(${x} ${y}) rotate(${r % 2 ? 40 : -40})"><path d="M0 -17Q11 0 0 17Q-11 0 0 -17Z" fill="${c}"/><path d="M0 -17V20" stroke="${c2}" stroke-width="2.4"/></g>`;
+  if (jenis === 'kotak') { for (let x = -290; x < 290; x += 52) s += F(`M${x} ${y0}h26V${Y}h-26Z`, c, .55); for (let y = y0; y < Y; y += 52) s += F(`M-300 ${y}H300v26H-300Z`, c, .55); }
+  if (jenis === 'cevron') for (let y = y0, r = 0; y < Y + 20; y += 30, r++) { let d = `M-300 ${y}`; for (let x = -300, k = 0; x < 300; x += 25, k++) d += `L${x + 25} ${y + (k % 2 ? 0 : 22)}`; s += L(d, r % 2 ? c2 : c, r % 2 ? 4 : 11); }
+  if (jenis === 'wajik') for (let y = y0, r = 0; y < Y; y += 46, r++) for (let x = -290; x < 290; x += 46) s += L(`M${x} ${y - 18}L${x + 18} ${y}L${x} ${y + 18}L${x - 18} ${y}Z`, c, 4) + F(`M${x} ${y - 7}L${x + 7} ${y}L${x} ${y + 7}L${x - 7} ${y}Z`, c2);
+  if (jenis === 'argail') { for (let y = y0; y < Y + 20; y += 92) for (let x = -300; x < 310; x += 60) s += F(`M${x} ${y - 46}L${x + 30} ${y}L${x} ${y + 46}L${x - 30} ${y}Z`, c); for (let k = -20; k < 24; k++) s += L(`M${k * 60 - 30} ${y0}l200 307M${k * 60 - 30} ${y0}l-200 307`, c2, 2.6); }
+  if (jenis === 'ombak') for (let y = y0, r = 0; y < Y + 20; y += 27, r++) { let d = `M-300 ${y}`; for (let x = -300; x < 300; x += 60) d += `q15 -18 30 0t30 0`; s += L(d, r % 2 ? c2 : c, r % 2 ? 4 : 11); }
   if (jenis === 'parang') for (let k = -14; k < 14; k++) { const x = k * 62; s += L(`M${x} ${y0}q34 20 34 50t34 50t34 50t34 50t34 50`, c, 18); for (let i = 0; i < 6; i++) s += E(x + 44 + i * 34, y0 + 22 + i * 50, 5.5, 5.5, c2); }
   return q.clip(s); };
 const lipat = (q, k = 1) => tirus([[-q.sw * .82, q.sy + 90], [-q.sw * .7, q.sy + 160], [-q.sw * .74, 420]], q.thin * 1.7) + tirus([[q.sw * .82, q.sy + 90], [q.sw * .7, q.sy + 160], [q.sw * .74, 420]], q.thin * 1.7);
@@ -113,12 +124,12 @@ const topi = (q, jenis, bulu) => { const w = q.W + 8; let s = bulu ? sisi(q, bul
 const butang = (q, c = G) => L(`M0 ${q.sy + 40}V430`, INK, q.lw * .6) + [66, 104].map(y => q.P(EP(0, q.sy + y, 7, 7), c, 3.2)).join('');
 const cekak = (q, c) => q.P(`M${-q.nk - 14} ${q.sy - 14}Q0 ${q.sy + 40} ${q.nk + 14} ${q.sy - 14}L${q.nk + 10} ${q.sy + 18}Q4 ${q.sy + 66} 0 ${q.sy + 60}Q-4 ${q.sy + 66} ${-q.nk - 10} ${q.sy + 18}Z`, c);
 const jubah = (q, dalam, tepi) => q.clip(F(`M-52 ${q.sy - 20}L-66 430H66L52 ${q.sy - 20}Z`, dalam) + F(`M24 ${q.sy - 20}L30 430H66L52 ${q.sy - 20}Z`, dark(dalam, .22))) + [-1, 1].map(s => q.P(`M${s * 46} ${q.sy - 14}L${s * 74} ${q.sy - 10}L${s * 92} 430H${s * 64}Z`, tepi, q.thin * 1.3)).join('') + L(`M0 ${q.sy + 26}V430`, INK, q.thin) + [40, 74, 108].map(y => q.P(EP(0, q.sy + y, 6.5, 6.5), G, 3)).join('');
-module.exports = { potret, W: [
+module.exports = { potret, pola, lipat, butang, cekak, jubah, clip, tirus, INK, GD: G, W: [
   { id: '01-pak-hikayat', nama: 'Pak Hikayat', per: 'Pencerita', skin: '#c58a5c', bulu: '#33201b', brow: '#241512', iris: '#7a4a22', baju: '#13707c', misai: 'nipis', topi: 1, bg: ['#f5b53d', '#d9772b'], pakaian: q => jubah(q, '#fbf1da', G) + lipat(q), kepala: q => topi(q, 'tarbus', '#241512') },
   { id: '02-tok-wan', nama: 'Tok Wan', per: 'Suami Nek Som', skin: '#bd8359', bulu: '#f3efe8', brow: '#f3efe8', iris: '#6a4a2c', baju: '#6d9a66', old: 1, janggut: 1.06, misai: 'lebat', senyum: 1, cermin: '#8a5a2e', topi: 1, bg: ['#a9cf82', '#4d8a5a'],
     pakaian: q => L(`M0 ${q.sy + 40}V430`, INK, q.lw * .7) + [70, 110].map(y => q.P(EP(0, q.sy + y, 7.5, 7.5), G, 3.4)).join('') + lipat(q), kolar: q => q.P(`M${-q.nk - 14} ${q.sy - 14}Q0 ${q.sy + 40} ${q.nk + 14} ${q.sy - 14}L${q.nk + 10} ${q.sy + 18}Q4 ${q.sy + 66} 0 ${q.sy + 60}Q-4 ${q.sy + 66} ${-q.nk - 10} ${q.sy + 18}Z`, '#86b17e'),
     kepala: q => { const w = q.W + 8, d = `M${-w} -52L${-w + 8} -168Q0 -200 ${w - 8} -168L${w} -52Q0 -88 ${-w} -52Z`; return q.bay(d, '#fdfbf4', -18, -4) + clip(d, L(`M${-w} -72Q0 -108 ${w} -72M${-w} -84Q0 -120 ${w} -84`, '#b08a35', 4.5) + L(Array.from({ length: 12 }, (_, i) => { const x = -w + i * 20, y = -112 - 26 * Math.cos((x / w) * 1.3) + 20; return (i ? 'L' : 'M') + `${x} ${y - (i % 2 ? 16 : 0)}`; }).join(''), '#b08a35', 4.5)); } },
-  { id: '03-tok-mat', nama: 'Tok Mat', per: 'Ketua kampung', depan: q => q.P(`M88 ${q.sy + 58}l-9 34l12 -7l9 9l4 -34ZM112 ${q.sy + 58}l9 34l-12 -7l-9 9l-4 -34Z`, '#f4efe2', q.thin) + q.P(EP(100, q.sy + 48, 19, 19), G, q.thin) + L(EP(100, q.sy + 48, 11, 11), '#8a5a14', 3), skin: '#b0764c', bulu: '#e2ddd6', brow: '#e2ddd6', iris: '#5a3a20', baju: '#a03648', old: 1, misai: 'lebat', topi: 1, slim: 1.07, bg: ['#f0b07a', '#a5503a'], pakaian: q => butang(q) + lipat(q), kolar: q => cekak(q, '#bd5464'), kepala: q => topi(q, 'songkok', '#d6d0c8') },
+  { id: '03-tok-mat', nama: 'Tok Mat', per: 'Ketua kampung', depanBadan: 1, depan: q => q.P(`M88 ${q.sy + 58}l-9 34l12 -7l9 9l4 -34ZM112 ${q.sy + 58}l9 34l-12 -7l-9 9l-4 -34Z`, '#f4efe2', q.thin) + q.P(EP(100, q.sy + 48, 19, 19), G, q.thin) + L(EP(100, q.sy + 48, 11, 11), '#8a5a14', 3), skin: '#b0764c', bulu: '#e2ddd6', brow: '#e2ddd6', iris: '#5a3a20', baju: '#a03648', old: 1, misai: 'lebat', topi: 1, slim: 1.07, bg: ['#f0b07a', '#a5503a'], pakaian: q => butang(q) + lipat(q), kolar: q => cekak(q, '#bd5464'), kepala: q => topi(q, 'songkok', '#d6d0c8') },
   { id: '04-nek-som', nama: 'Nek Som', per: 'Isteri Tok Wan', skin: '#cc9468', brow: '#a79c94', iris: '#6a4a2c', baju: '#d98ba1', old: 1, fem: 1, pejam: 1, senyum: 1, cermin: '#a3643c', tudung: '#f2dfc2', renda: '#d98ba1', bg: ['#f7a9a8', '#c95f78'], pakaian: q => pola(q, 'daun', '#fbe6dc', '#8f3f58') + lipat(q) },
   { id: '05-nek-yah', nama: 'Nek Yah', per: 'Janda', skin: '#bd865a', brow: '#a2978d', iris: '#5a3a20', baju: '#c8ead8', old: 1, fem: 1, tudung: '#b0703f', renda: '#e9c79a', slim: 1.04, bg: ['#9adccb', '#2f8a7c'], pakaian: q => pola(q, 'kotak', '#2a8a6e', '') + lipat(q) },
   { id: '06-amar', nama: 'Amar', per: 'Adik-beradik Amira', skin: '#d09463', brow: '#24140f', iris: '#7a4826', baju: '#f3ab26', kid: 1, bg: ['#7cc7f0', '#2f7fc4'],
