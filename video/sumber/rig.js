@@ -44,7 +44,7 @@ function orang(i, p = {}) {
   let dlm;
   if (i === 1) dlm = F(`M-40 ${sy - 20}L-52 900H52L40 ${sy - 20}Z`, '#fbf1da') + F(`M16 ${sy - 20}L22 900H52L40 ${sy - 20}Z`, '#d9c6a4') + [-1, 1].map(s => P(`M${s * 38} ${sy - 16}L${s * 62} ${sy - 12}L${s * 76} 900H${s * 50}Z`, GD, thin)).join('') + L(`M0 ${sy + 26}V900`, INK, thin) + [40, 80, 120, 160].map(y => P(EP(0, sy + y, 6.5, 6.5), GD, 3)).join('') + F(`M-300 ${hm - 26}H-76V${hm + 40}H-300ZM76 ${hm - 26}H300V${hm + 40}H76Z`, GD);
   else if (i === 15) dlm = butang(q, '#a8946a') + bay(`M34 ${sy - 14}Q70 ${sy} 88 ${sy + 20}L84 ${sy + 250}H34Z`, '#2f8a52', -8, 0) + L(`M36 ${sy + 226}H84`, '#f0d890', 9); else if (i === 6) dlm = F('M-300 236H300V268H-300Z', '#fff6df') + F('M-300 276H300V292H-300Z', '#d1552f') + [-1, 1].map(s => bay(`M${s * 34} ${sy - 10}Q${s * 44} 220 ${s * 42} 430H${s * 66}Q${s * 68} 220 ${s * 58} ${sy - 4}Z`, '#cf3f34', -4, 0)).join('');
-  else dlm = w.pakaian(q).replace(/\b4[34]0\b/g, hm + 60);
+  else dlm = w.pakaian(q).replace(/(?<!\d)4[34]0(?!\d)/g, hm + 60);
   if (c.apron) dlm += bay(`M${-bh * .62} ${sy + 150}H${bh * .62}L${bh * .8} ${hm - 26}Q0 ${hm - 6} ${-bh * .8} ${hm - 26}Z`, '#fbf1dc', -10, -3) + L(`M-200 ${sy + 150}H200`, '#e2734a', 15) + L(`M${-bh * .8} ${hm - 44}Q0 ${hm - 24} ${bh * .8} ${hm - 44}`, '#e2734a', 9);
   o += bay(bd, w.baju, -20, -8) + clip(bd, dlm + F(`M${bh * .62} ${sy - 30}L${hb * .7} ${hm + 40}H300V${sy - 30}Z`, INK, .16)) + L(bd, INK, lw);
   if (!w.tudung && w.kolar) o += w.kolar(q); if (w.depanBadan) o += `<g transform="translate(-36 26)">${w.depan(q)}</g>`;

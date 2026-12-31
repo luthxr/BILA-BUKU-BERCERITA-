@@ -71,5 +71,5 @@ function atas(t) {
   return o;
 }
 function lukis(t) { const b = t < 3.05 ? gerbang(t) : t < 10.75 ? pustaka(t, 3.05) : t < 32.8 ? jalan(t) : t < 47.7 ? nenek(t) : t < 53.6 ? padang(t) : pustaka(t, 53.6, 1); b.atas = atas(t); return b; }
-module.exports = { lukis, FPS, DUR, DIALOG, SU, KERTAS };
+module.exports = { lukis, FPS, DUR, DIALOG, SU, KERTAS, sampul, S_, lr, lp, pop, kelip, REHAT, tg, kilat, TX, RAMAI };
 if (require.main === module) console.log(DIALOG.map(([k, w, t]) => `${k} ${t} -> ${(t + SU[k].d).toFixed(2)}`).join('\n'));
